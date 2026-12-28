@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import pwd
@@ -155,7 +156,7 @@ def worker(config_path):
             if not stat.S_ISREG(meta.st_mode) or meta.st_size > PATCH_LIMIT:
                 raise ValueError("Expected a regular patch of at most 64 MiB")
             send({"number": offset + number, "bytes": meta.st_size, "tree": task["tree"],
-                  "code": task["exit_code"]})
+                  "patch_digest": task["patch_digest"], "code": task["exit_code"]})
             remaining = meta.st_size
             while remaining:
                 block = patch.read(min(remaining, 65536))
@@ -194,13 +195,17 @@ async def collect(reader, request, repo, batch, result):
         expected.remove(number)
         temporary = batch / f"{number}.partial"
         try:
+            checksum = hashlib.sha256()
             with temporary.open("xb") as stream:
                 while size:
                     block = await reader.readexactly(min(size, 65536))
                     stream.write(block)
+                    checksum.update(block)
                     size -= len(block)
                 stream.flush()
                 os.fsync(stream.fileno())
+            if "patch_digest" in frame and checksum.hexdigest() != frame["patch_digest"]:
+                raise ValueError("Patch differs from worker's recorded digest")
             tree = await asyncio.to_thread(workspace.verify, repo, request["base"], temporary)
             if tree != frame["tree"]:
                 raise ValueError("Patch differs from worker's final tree")

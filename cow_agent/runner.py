@@ -1,7 +1,6 @@
 """Journaled execution, recovery and bounded retries."""
 import os
 import re
-import shutil
 import signal
 import sqlite3
 import subprocess
@@ -13,7 +12,7 @@ from pathlib import Path
 from cow_agent.history import Journal, fingerprint, lease
 from cow_agent.policy import load_policy
 from cow_agent.scheduler import Governor, execute
-from cow_agent.storage import clone
+from cow_agent.storage import clone, remove_tree
 from cow_agent.usage import read_usage
 from cow_agent.workspace import export, git, prepare, relocate_venv, verify
 
@@ -49,26 +48,32 @@ def recover(journal, info):
                 pass
             else:
                 raise ValueError(f"Process group {row['pid']} may still own {work}")
-        if patch.exists():
-            tree = verify(source, base, patch)
+        has_work = work.exists()
+        if os.path.lexists(patch):
+            tree = verify(source, base, patch, row["patch_digest"])
             if row["tree"] and row["tree"] != tree:
                 raise ValueError(f"Modified result: {patch}")
-            if work.exists():
+            if has_work:
                 with tempfile.TemporaryDirectory(dir=folder) as tmp:
                     if export(work, base, Path(tmp) / "check.patch", source) != tree:
                         raise ValueError(f"New edits in {work}, keeping both versions")
-                shutil.rmtree(work)
             if row["tree"] is None:
                 journal.task(n, "recovered", tree=tree)
-        elif work.exists():
+        elif row["tree"]:
+            # A crash can land between archiving a retry and recording its next attempt.
+            archive = folder / "attempts" / f"{n}-{row['attempt']}.patch"
+            if has_work or row["state"] not in RETRYABLE or archive.parent.is_symlink() or not archive.is_file():
+                raise ValueError(f"Missing verified result: {patch}")
+            if verify(source, base, archive, row["patch_digest"]) != row["tree"]:
+                raise ValueError(f"Modified result: {archive}")
+        elif has_work:
             tree = export(work, base, patch, source)
             journal.task(n, "recovered", tree=tree)
-            shutil.rmtree(work)
-        elif row["tree"] and row["state"] not in RETRYABLE:
-            raise ValueError(f"Missing verified result: {patch}")
+        if has_work:
+            remove_tree(work)
     seed = folder / "seed"
     if seed.exists():
-        shutil.rmtree(seed)
+        remove_tree(seed)
 
 
 class Run:
@@ -141,7 +146,7 @@ class Run:
                 elif code == 124:
                     state = "timed_out"
                 self.journal.task(n, state, code=code, attempt=attempt, tree=tree, usage=usage)
-                shutil.rmtree(work)
+                remove_tree(work)
                 print(f"[{n}] attempt {attempt} exit {code}  {patch}", file=sys.stderr, flush=True)
                 if state != "retrying":
                     return
@@ -171,7 +176,7 @@ class Run:
                 self.governor.schedule(ready, self.run_task, self.stop)
         finally:
             if self.seed.exists():
-                shutil.rmtree(self.seed)
+                remove_tree(self.seed)
         if self.stop.is_set():
             return self.finish("cancelled", 130)
         rows = self.journal.read()["tasks"]

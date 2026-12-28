@@ -150,6 +150,9 @@ sys.exit(remote.main(sys.argv[1:]))
             reader.feed_eof()
             await remote.collect(reader, request, self.repo, self.root, {"patches": []})
 
+        changed = remote.encode({"number": 1, "bytes": 0, "patch_digest": "0" * 64})
+        with self.assertRaisesRegex(ValueError, "recorded digest"):
+            asyncio.run(receive(changed))
         for packet in packets:
             with self.assertRaises((EOFError, ValueError, subprocess.CalledProcessError)):
                 asyncio.run(receive(packet))

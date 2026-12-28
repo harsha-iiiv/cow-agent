@@ -48,11 +48,15 @@ def clone(source: Path, destination: Path) -> None:
         raise OSError(errno.ENOTSUP, "Copy-on-write cloning requires macOS or Linux")
 
 
-def _remove_tree(destination: Path) -> None:
-    # Completed subdirectories may already have read-only modes.
-    for _, _, _, directory_fd in os.fwalk(destination):
-        os.fchmod(directory_fd, 0o700)
-    shutil.rmtree(destination)
+def remove_tree(destination: Path) -> None:
+    """Remove a private clone, including read-only package directories."""
+    try:
+        shutil.rmtree(destination)
+    except PermissionError:
+        # Repair only directories in the clone. Never chmod files or link targets.
+        for _, _, _, directory_fd in os.fwalk(destination, follow_symlinks=False):
+            os.fchmod(directory_fd, 0o700)
+        shutil.rmtree(destination)
 
 
 def _reflink(source: Path, destination: Path, dst: int) -> None:
@@ -69,7 +73,7 @@ def _clone_linux(source: Path, destination: Path, mode: int) -> None:
     with ExitStack() as rollback:
         if stat.S_ISDIR(mode):
             destination.mkdir(mode=0o700)
-            rollback.callback(_remove_tree, destination)
+            rollback.callback(remove_tree, destination)
             with os.scandir(source) as entries:
                 for entry in entries:
                     child_mode = entry.stat(follow_symlinks=False).st_mode
