@@ -4,9 +4,9 @@ build-backend = "uv_build"
 
 [project]
 name = "cow-agent"
-version = "0.3.0"
+version = "0.3.1"
 description = "Run recoverable parallel jobs in copy-on-write clones and collect verified Git patches"
-readme = "README.md"
+readme = "docs/PYPI.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
@@ -32,4 +32,4 @@ Releases = "https://github.com/harsha-iiiv/cow-agent/releases"
 
 [tool.uv.build-backend]
 module-root = ""
-source-include = ["tests/*.py", "cow-agent", "docs/**", "scripts/*.py", "Formula/*.rb"]
+source-include = ["README.md", "tests/*.py", "cow-agent", "docs/**", "scripts/*.py", "Formula/*.rb"]
