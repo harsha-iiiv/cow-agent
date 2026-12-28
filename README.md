@@ -1,45 +1,181 @@
-# cow-agent
+# ![cow-agent — Copy-on-write workspaces for coding agents](docs/assets/cow-agent.png)
 
-Run a batch of coding agents from the same Git commit on macOS APFS or Linux with reflinks. Each command gets a private copy-on-write clone. When it finishes, cow-agent saves a binary-capable Git patch, replays it against the original commit, and checks that the resulting tree matches the agent's final files before removing the workspace.
+<p align="center">
+  <a href="#install"><strong>Install</strong></a> &nbsp; · &nbsp;
+  <a href="#quickstart">Quickstart</a> &nbsp; · &nbsp;
+  <a href="#benchmarks">Benchmarks</a> &nbsp; · &nbsp;
+  <a href="#mcp-server">MCP</a> &nbsp; · &nbsp;
+  <a href="docs/dashboard.md">Dashboard</a> &nbsp; · &nbsp;
+  <a href="https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.0">Release v0.3.0</a> &nbsp; · &nbsp;
+  <a href="LICENSE">MIT</a>
+</p>
+
+Run parallel coding agents from one Git commit. Each gets a private workspace with your prepared dependencies. **cow-agent saves one patch per task**, replays it against the starting commit, and checks that the resulting Git tree matches the agent's final files before cleaning up.
+
+> **Four concurrent Codex workspaces added 2.37 MiB** to an APFS volume on a MacBook. Replaying the same edits in four Git worktrees used 5.02 MiB with uv clone and 115.21 MiB with pip. [See the measurements](#benchmarks).
 
 ## Install
 
-Use Git 2.31+, Python 3.9+ and a volume with APFS or Linux FICLONE support. The core CLI uses the Python standard library. To install from this checkout with uv, run the following commands.
+**[Download the signed v0.3.0 release](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.0)** · [Python wheel](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0-py3-none-any.whl) · [Source archive](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0.tar.gz) · [Verify signatures and provenance](docs/release.md#download-and-verify)
+
+**GitHub Releases** is the only distribution channel for v0.3.0. With GitHub CLI authenticated for this repository and [uv](https://docs.astral.sh/uv/) installed, run these commands in an empty download directory.
+
+```sh
+gh release download v0.3.0 -R harsha-iiiv/cow-agent -p '*.whl'
+uv tool install ./cow_agent-0.3.0-py3-none-any.whl
+cow-agent --version
+```
+
+| Requirement | Supported setup |
+| --- | --- |
+| Filesystem | macOS APFS or Linux with `FICLONE` support, such as Btrfs or reflink-enabled XFS |
+| Git | 2.31+ with at least one commit in the source repo |
+| Python | 3.9+ for the standard-library CLI · 3.11+ for the optional [MCP server](#mcp-server) |
+
+<details>
+<summary><strong>Install with pip, from source, or with Homebrew</strong></summary>
+
+In an activated virtual environment, install the downloaded wheel with pip.
+
+```sh
+python -m pip install ./cow_agent-0.3.0-py3-none-any.whl
+```
+
+From a checkout of this repository, build and install locally.
 
 ```sh
 uv build
 uv tool install ./dist/cow_agent-0.3.0-py3-none-any.whl
-cow-agent --version
 ```
 
-For signed packages, SBOM verification and Homebrew, follow the [release guide](docs/release.md).
+The release also includes a version-specific Homebrew formula, a CycloneDX software bill of materials, provenance, and a signed checksum manifest. [Homebrew instructions](docs/release.md#install)
 
-## Try a batch
+</details>
 
-From a Git repository with at least one commit, run four tasks, two at a time.
+## Quickstart
+
+From the Git repository you want to work on, run four independent commands with two worker slots.
 
 ```sh
-cow-agent -n 4 -j 2 -- sh -c 'echo "$AGENT_INDEX of $AGENT_COUNT" > result.txt'
+cow-agent -n 4 -j 2 -- sh -c 'echo "$AGENT_INDEX of $AGENT_COUNT" > "result-$AGENT_INDEX.txt"'
 ```
 
-The launcher prints a batch directory containing the starting commit in `base` and patches named `1.patch` through `4.patch`. To review and apply one result from the source repository, substitute the printed directory below.
+Each command writes a different file, from `result-1.txt` to `result-4.txt`. The printed batch directory contains the starting commit in `base`, a SQLite journal in `jobs.db`, and four patches. Set `batch` to the path printed after `Patches`, then inspect and apply one result.
 
 ```sh
 batch=/path/to/batch
+cow-agent status "$batch"
+cow-agent conflicts "$batch"
 git apply --stat "$batch/1.patch"
 git apply --check "$batch/1.patch"
 git apply "$batch/1.patch"
 ```
 
-Each patch starts from the same commit. Review overlapping edits before combining results.
+### Run coding agents
 
-For a Codex batch, commit a `TASKS.md` file with one numbered task per agent, then run the following command with Codex CLI installed and authenticated.
+Commit a `TASKS.md` with numbered tasks. With Codex CLI installed and authenticated, give each agent its own task using the one-based `AGENT_INDEX`.
 
 ```sh
-cow-agent -n 100 -j 8 -- sh -c 'codex exec "Complete task $AGENT_INDEX from TASKS.md"'
+cow-agent -n 4 -j 4 -- sh -c 'codex exec "Complete task $AGENT_INDEX from TASKS.md"'
 ```
 
-## Options
+Open `cow-agent dashboard` in another terminal to follow progress. The [usage guide](docs/dashboard.md#usage-reports) covers Codex, Claude Code, Gemini CLI, and custom commands.
+
+> [!IMPORTANT]
+> Commands run with your user permissions by default. For managed workers, use a [host-owned policy](docs/policy.md) to restrict commands, environment variables, filesystem access, network access, CPU and memory.
+
+## Benchmarks
+
+### Four coding agents on APFS
+
+Two GPT-6.2 Sol and two GPT-6.3 Astra sessions wrote regression tests for cow-agent itself. All four were active together for **23.24 seconds** within a **30.73-second** coding window. Their four patches applied together with **zero conflicts** and **five passing tests**.
+
+![Timeline of the four Codex CLI processes. Usage parser, 30.71 seconds. Disk governor, 23.24 seconds. Retry journal, 29.50 seconds. MCP verification, 27.55 seconds.](docs/assets/agent-timeline.png)
+
+**Extra physical disk space across all four workspaces**, measured after edits and tests, before cleanup.
+
+| Setup | Added disk | Space saved by cow-agent | Reduction |
+| :--- | ---: | ---: | ---: |
+| Git worktrees + pip | 115.21 MiB | 112.85 MiB | 97.9% |
+| Git worktrees + uv `copy` | 5.31 MiB | 2.95 MiB | 55.4% |
+| Git worktrees + uv `clone` | 5.02 MiB | 2.65 MiB | 52.8% |
+| **cow-agent** | **2.37 MiB** | — | — |
+
+The installation method accounted for much of the difference. Both uv modes already shared APFS blocks on this Mac. If you use uv clone, **2.65 MiB across four workspaces** is the relevant saving for this workload.
+
+| cow-agent checkpoint | Growth from starting volume |
+| --- | ---: |
+| Four workspaces ready | 2.32 MiB |
+| Highest sample during coding | 2.41 MiB |
+| Edits and tests complete | 2.37 MiB |
+| Workspaces removed, patches and journal retained | 44 KiB |
+
+<details>
+<summary><strong>Method, task breakdown and token counts</strong></summary>
+
+One run per setup used the same [v0.3.0 commit](https://github.com/harsha-iiiv/cow-agent/tree/99848574a99ac5814edf9f2dfe6d9a76badca991), 29 installed Python distributions and a dedicated 2 GiB APFS volume on Apple silicon. Each baseline included the source checkout, its prepared virtual environment and a warm uv cache.
+
+The models ran through `cow-agent --fixed-jobs -n 4 -j 4`. For each Git comparison, we installed dependencies in four linked worktrees, replayed the corresponding edits, recreated the usage records and reran the same tests. The agents wrote small test files and left dependencies intact. Rebuilding large caches can change the result substantially.
+
+Volume growth includes filesystem overhead, the temporary seed and the job journal. Five readings at each checkpoint agreed with the APFS container figures from `diskutil`. Logs from the model sessions and downloaded package archives lived outside the measured volume. The peak is the highest observed coding-stage sample.
+
+| Agent task | Model | Commands | Input tokens | Cached input | Output tokens |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Usage parser | GPT-6.2 Sol | 7 | 122,866 | 111,952 | 874 |
+| Disk governor | GPT-6.3 Astra | 5 | 81,556 | 67,525 | 612 |
+| Retry journal | GPT-6.2 Sol | 6 | 135,964 | 122,597 | 910 |
+| MCP verification | GPT-6.3 Astra | 7 | 98,810 | 81,514 | 598 |
+| **Total** | | **25** | **439,196** | **383,588** | **2,994** |
+
+Cached input is part of the input total. The [recorded measurements](docs/benchmarks/apfs-v0.3.0.json) include model arguments, timings, byte counts, package versions, patch digests and test results.
+
+</details>
+
+### 100 simultaneous shell workspaces
+
+In a separate storage test, 100 shell workers each changed a small text file and waited together. Every workspace contained a clone of one **128 MiB** dependency file. The workers left that file untouched.
+
+| Measured on a dedicated 2 GiB APFS volume | Result |
+| --- | ---: |
+| Time until all 100 workers reached the barrier | 1.13 s |
+| Logical payload across 100 distinct files | 12.5 GiB |
+| Private bytes allocated to those payloads | 0 B |
+| Total volume growth with all workspaces active | **1.11 MiB** |
+| Patches verified after releasing the workers | 100 / 100 |
+| Volume growth after cleanup | 612 KiB |
+
+The 1.11 MiB includes the seed, journal, edits and filesystem overhead. As workers rewrite shared files, APFS allocates new blocks for their changes.
+
+### Throughput with eight worker slots
+
+The bundled benchmark schedules 100 shell commands against a 128 MiB fixture. Each command overwrites its cloned payload. The script verifies the source, checks every patch and confirms cleanup.
+
+| Local run | Tasks verified | Elapsed | Tasks per second | Patch bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Release validation | 100 / 100 | 5.727 s | 17.46 | 16,492 |
+| Downloaded wheel | 100 / 100 | 2.960 s | 33.79 | 16,492 |
+
+Both runs used v0.3.0. Host load and available memory can change the adaptive concurrency. Run this from the project checkout with `cow-agent` on your path. [Recorded shell results](docs/benchmarks/shell-v0.3.0.json)
+
+```sh
+python3 scripts/benchmark.py --tasks 100 --jobs 8 --payload-mib 128
+```
+
+### Release checks
+
+The [v0.3.0 release workflow](https://github.com/harsha-iiiv/cow-agent/actions/runs/52247952756) passed on both platforms. The dependency audit reported zero known vulnerabilities in the resolved packages at build time.
+
+| Runner | Passed | Skipped | Failed |
+| --- | ---: | ---: | ---: |
+| macOS 15 · APFS | 62 | 0 | 0 |
+| Ubuntu 24.04 · Btrfs | 58 | 4 | 0 |
+
+Linux skipped the APFS allocation test and three tests requiring user namespaces. A separate loopback SSH test used two worker aliases on one Mac, a short-lived certificate and four tasks. All four patches passed `git apply --check`.
+
+## CLI reference
+
+<details>
+<summary><strong>Concurrency, dependencies, retries and resource limits</strong></summary>
 
 | Option | Behavior |
 | --- | --- |
@@ -56,6 +192,8 @@ cow-agent -n 100 -j 8 -- sh -c 'codex exec "Complete task $AGENT_INDEX from TASK
 | `--policy FILE` | Apply a host-managed execution, sandbox and resource policy. |
 | `--retention-days N` | Recover and clean stale workspaces for this source at launch. Keep verified patches, snapshots and journals. |
 
+</details>
+
 ## Recover a batch
 
 Use the printed batch directory for inspection and recovery. The local SQLite journal records task attempts, exit codes, process IDs, usage, patch integrity and actor IDs. A command digest lets the runner check supplied arguments without saving the prompt. Keep the original source and Git objects available.
@@ -65,7 +203,7 @@ cow-agent history
 cow-agent status "$batch"
 cow-agent audit "$batch"
 cow-agent recover "$batch"
-cow-agent resume "$batch" -- sh -c 'echo "$AGENT_INDEX of $AGENT_COUNT" > result.txt'
+cow-agent resume "$batch" -- sh -c 'echo "$AGENT_INDEX of $AGENT_COUNT" > "result-$AGENT_INDEX.txt"'
 ```
 
 Recovery requires an idle batch. It replays existing patches and exports recoverable workspaces before reclaiming them. Resume from the source repository with the original command. The runner keeps completed results, archives partial attempts and runs interrupted, cancelled or pending tasks at the original commit. Retrying can repeat external effects. The CLI returns 75 on disk pause and 124 for a timed-out task. The governor samples whole-volume pressure, including other applications. Writes can exceed a sampled threshold between checks. Use filesystem quotas for hard storage limits.
@@ -84,11 +222,10 @@ Preview cleanup with `cow-agent gc --older-than-days 7`. Add `--apply` to export
 
 ## MCP server
 
-The optional stdio server requires Python 3.11 or later. To include it in the CLI installation, build the wheel and install the `mcp` extra.
+Use Python 3.11 or later. Install the `mcp` extra from the downloaded wheel to enable the stdio server.
 
 ```sh
-uv build
-uv tool install --python 3.12 --force './dist/cow_agent-0.3.0-py3-none-any.whl[mcp]'
+uv tool install --python 3.12 --force './cow_agent-0.3.0-py3-none-any.whl[mcp]'
 cow-agent mcp --help
 ```
 
@@ -98,7 +235,7 @@ An MCP client launches `cow-agent mcp --repo /absolute/path/to/repo` over standa
 | --- | --- |
 | `cow_start_batch` | Pass `command` as an argument array. Optional `count` and `jobs` accept 1–100 and default to 1 and 8. Set `install` to true for lockfile preparation. Returns a `batch_id` immediately. |
 | `cow_list_batches` | Lists persisted batches scoped to this output directory, source repository and policy. |
-| `cow_batch_status` | Pass `batch_id` for state, exit code, output directory, available patch numbers, remaining workspaces and the last 8 KiB of combined output. |
+| `cow_batch_status` | Pass `batch_id` for state, exit code, output directory, available patch numbers, remaining workspaces and up to 8 KiB of output from an attached, unrestricted session. |
 | `cow_read_patch` | Pass `batch_id` and one-based `agent`. Read further pages with `offset` set to the returned `next_offset` until it is null. The exact patch is on disk at `path`. |
 | `cow_cancel_batch` | Pass `batch_id` to stop pending tasks and request partial patches from running tasks. Check status until cancellation finishes. |
 
@@ -114,10 +251,10 @@ Sample arguments for `cow_start_batch`
 
 Use `idempotency_key` for safe request retries and `detach: true` to let jobs continue after disconnect. Attached batches cancel on normal disconnect. Reconnected sessions can inspect persisted results. Cancellation requires the original launching connection. [MCP configuration and recovery](docs/mcp.md)
 
-## Workspace and recovery
+## Workspace behavior
 
-- The starting point is committed `HEAD`. Local edits and untracked source files stay in the source repo. The launcher reuses real directories named `node_modules`, `.venv`, `.next`, `.turbo`, `.vite`, `.cache` and Cargo `target` alongside tracked files. APFS shares file data until writes. Metadata, changes, and patches use additional disk space.
-- By default, commands run as your user and inherit access to the host. Apply a policy before accepting less-trusted commands. Use trusted commands and repositories. Symlinks can point outside the workspace. Git history comes from the source object store, so keep the source repo available during the batch. Submodules start uninitialized.
+- The starting point is committed `HEAD`. Local edits and untracked source files stay in the source repo. The launcher reuses real directories named `node_modules`, `.venv`, `.next`, `.turbo`, `.vite`, `.cache` and Cargo `target` alongside tracked files. Copy-on-write shares file data until writes. Metadata, changes, and patches use additional disk space.
+- Symlinks can point outside the workspace. Git history comes from the source object store, so keep the source repo available during the batch. Submodules start uninitialized.
 - Each patch represents the final Git tree, including committed edits, staged and unstaged changes, and new non-ignored files. Commit history, ignored outputs, and empty directories are omitted. A zero-byte patch means there were no changes to export.
 - A command that exits with an error still gets a patch. The batch returns the first nonzero status in task order. Ctrl-C requests cancellation and returns 130. If patch export or verification fails, inspect the retained `work-N` directory in the batch. A forced process kill can also leave temporary directories there.
 

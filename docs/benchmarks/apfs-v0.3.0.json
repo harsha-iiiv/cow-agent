@@ -1,0 +1,1111 @@
+{
+  "source": "cow-agent",
+  "commit": "99848574a99ac5814edf9f2dfe6d9a76badca991",
+  "version": "0.3.0",
+  "os": "26.6.2",
+  "arch": "arm64",
+  "codex": "codex-cli 0.180.0",
+  "uv": "uv 0.9.10 (44f5a14f4 2025-11-17)",
+  "git": "git version 2.44.0",
+  "python": "Python 3.12.12",
+  "pip": "25.1.1",
+  "started_utc": "2026-12-28T07:52:25.337498+00:00",
+  "method": [
+    "Four actual ephemeral Codex CLI jobs ran concurrently under cow-agent --fixed-jobs -n 4 -j 4. A barrier held workers before and after the coding stage. Process arguments were checked for the requested model names while all four ran.",
+    "Each control used four Git linked worktrees at the same revision with independently installed virtual environments. Each agent patch was replayed into its corresponding checkout, its usage record recreated, and its generated tests rerun. Models ran only on cow-agent.",
+    "One run per method on a dedicated 2 GiB APFS sparse image on this Mac. APFS used bytes are container capacity minus available space, including filesystem overhead. The before checkpoint for each method includes the source checkout, its prepared .venv, and a warmed uv cache. External model/session logs, package download archives and measurement scripts were stored outside this volume.",
+    "Five statvfs readings at each checkpoint were checked against diskutil APFSContainerSize - APFSContainerFree. CoW includes the temporary seed, job journal and four active workspaces. Edited checkpoint is after agent changes and tests and before teardown. APFS file private sizes are diagnostic and exclude shared data and directory metadata.",
+    "All environments used the same 29 installed distributions. pip installed wheels offline with --no-compile. uv installed offline with --link-mode clone or copy; even copy shared blocks on this Mac. Test commands used -B. Workloads edited small source files and left dependencies intact."
+  ],
+  "distributions": [
+    "annotated-types==0.9.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "cffi==2.1.1",
+    "click==8.5.1",
+    "cow-agent==0.3.0",
+    "cryptography==51.0.1",
+    "h11==0.16.0",
+    "httpcore2==2.18.2",
+    "httpx2==2.18.2",
+    "idna==3.22",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "mcp==2.4.1",
+    "mcp-types==2.4.1",
+    "opentelemetry-api==1.46.2",
+    "pycparser==3.12",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pyjwt==2.15.1",
+    "python-multipart==0.0.37",
+    "referencing==0.37.0",
+    "rpds-py==2026.12.2",
+    "sse-starlette==5.0.0",
+    "starlette==1.11.2",
+    "truststore==0.10.5",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "uvicorn==0.58.0"
+  ],
+  "all_four_overlap_seconds": 23.238,
+  "codex_elapsed_seconds": 30.728,
+  "tasks": [
+    {
+      "number": 1,
+      "model_argument": "gpt-6.2-sol",
+      "model_seen_in_live_process": true,
+      "test": "test_dogfood_usage.py",
+      "exit": 0,
+      "duration_seconds": 30.709,
+      "start_offset_seconds": 0.019,
+      "command_executions": 7,
+      "usage": {
+        "input_tokens": 122866,
+        "cached_input_tokens": 111952,
+        "output_tokens": 874
+      },
+      "patch_digest": "2dea2989ce45f0e3c7908a7473b2002c4eef33675b9ca1567dedf123b6cf659a",
+      "git_tree": "e293c6a4121e2279c54270e45bd3dd2173d38f1b"
+    },
+    {
+      "number": 2,
+      "model_argument": "gpt-6.3-astra-alias",
+      "model_seen_in_live_process": true,
+      "test": "test_dogfood_governor.py",
+      "exit": 0,
+      "duration_seconds": 23.238,
+      "start_offset_seconds": 0.036,
+      "command_executions": 5,
+      "usage": {
+        "input_tokens": 81556,
+        "cached_input_tokens": 67525,
+        "output_tokens": 612
+      },
+      "patch_digest": "69da2902dc86d35b610e375b8c6b15dd26aa925a1125f383ac624a979f1fad0b",
+      "git_tree": "f8539dc22bebcb14225a310c8546e60259c62e26"
+    },
+    {
+      "number": 3,
+      "model_argument": "gpt-6.2-sol",
+      "model_seen_in_live_process": true,
+      "test": "test_dogfood_journal.py",
+      "exit": 0,
+      "duration_seconds": 29.504,
+      "start_offset_seconds": 0.0,
+      "command_executions": 6,
+      "usage": {
+        "input_tokens": 135964,
+        "cached_input_tokens": 122597,
+        "output_tokens": 910
+      },
+      "patch_digest": "5a94ce9d05e8545c87b23b2b95a75c01edcb1a0c462d9159a3502bf265294817",
+      "git_tree": "bca99ba6ed711b399fbcf9f9ca218805d7f3a4ad"
+    },
+    {
+      "number": 4,
+      "model_argument": "gpt-6.3-astra-alias",
+      "model_seen_in_live_process": true,
+      "test": "test_dogfood_mcp.py",
+      "exit": 0,
+      "duration_seconds": 27.552,
+      "start_offset_seconds": 0.034,
+      "command_executions": 7,
+      "usage": {
+        "input_tokens": 98810,
+        "cached_input_tokens": 81514,
+        "output_tokens": 598
+      },
+      "patch_digest": "d87551453a186849c4a61216ee2c54215f4078798185a7d16d7ebb33a0d30fcc",
+      "git_tree": "8a0211fff581a2ecf8cff8b783d254c08456f4bf"
+    }
+  ],
+  "measurements": {
+    "cow": {
+      "checkpoints": {
+        "before": {
+          "container_used_bytes": 58601472,
+          "added_bytes": 0,
+          "range_bytes": [
+            58601472,
+            58601472
+          ]
+        },
+        "ready": {
+          "container_used_bytes": 61034496,
+          "added_bytes": 2433024,
+          "range_bytes": [
+            61034496,
+            61034496
+          ]
+        },
+        "live": {
+          "container_used_bytes": 61034496,
+          "added_bytes": 2433024,
+          "range_bytes": [
+            61034496,
+            61034496
+          ]
+        },
+        "edited": {
+          "container_used_bytes": 61083648,
+          "added_bytes": 2482176,
+          "range_bytes": [
+            61083648,
+            61083648
+          ]
+        },
+        "after": {
+          "container_used_bytes": 58646528,
+          "added_bytes": 45056,
+          "range_bytes": [
+            58646528,
+            58646528
+          ]
+        }
+      },
+      "edited_dirs": [
+        {
+          "workspace": {
+            "logical_bytes": 26858003,
+            "allocated_bytes": 29589504,
+            "private_bytes": 16384,
+            "file_count": 1179
+          },
+          "env": {
+            "logical_bytes": 26595345,
+            "allocated_bytes": 29204480,
+            "private_bytes": 8192,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26857869,
+            "allocated_bytes": 29589504,
+            "private_bytes": 16384,
+            "file_count": 1179
+          },
+          "env": {
+            "logical_bytes": 26595345,
+            "allocated_bytes": 29204480,
+            "private_bytes": 8192,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26858134,
+            "allocated_bytes": 29589504,
+            "private_bytes": 16384,
+            "file_count": 1179
+          },
+          "env": {
+            "logical_bytes": 26595345,
+            "allocated_bytes": 29204480,
+            "private_bytes": 8192,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26857642,
+            "allocated_bytes": 29589504,
+            "private_bytes": 16384,
+            "file_count": 1179
+          },
+          "env": {
+            "logical_bytes": 26595345,
+            "allocated_bytes": 29204480,
+            "private_bytes": 8192,
+            "file_count": 1129
+          }
+        }
+      ],
+      "sampled_peak_added_bytes": 2531328,
+      "sampling_interval_seconds": 0.25,
+      "sampling_note": "Periodic readings cover the coding stage, with a pause for the live checkpoint. Setup and teardown are separate checkpoints.",
+      "usage_samples": [
+        {
+          "elapsed": 0.099,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 0.35,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 0.605,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 0.856,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 1.111,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 3.491,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 3.744,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 3.999,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 4.255,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 4.507,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 4.762,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 5.014,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 5.269,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 5.524,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 5.775,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 6.027,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 6.281,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 6.532,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 6.788,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 7.043,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 7.299,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 7.554,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 7.807,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 8.062,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 8.314,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 8.57,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 8.826,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 9.079,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 9.334,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 9.585,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 9.836,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 10.092,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 10.342,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 10.598,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 10.854,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 11.128,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 11.38,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 11.635,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 11.886,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 12.139,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 12.391,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 12.647,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 12.903,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 13.156,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 13.411,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 13.662,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 13.916,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 14.172,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 14.423,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 14.678,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 14.933,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 15.188,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 15.441,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 15.697,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 15.952,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 16.208,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 16.463,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 16.719,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 16.973,
+          "added_bytes": 2433024,
+          "finished": 0
+        },
+        {
+          "elapsed": 17.228,
+          "added_bytes": 2449408,
+          "finished": 0
+        },
+        {
+          "elapsed": 17.483,
+          "added_bytes": 2465792,
+          "finished": 0
+        },
+        {
+          "elapsed": 17.735,
+          "added_bytes": 2465792,
+          "finished": 0
+        },
+        {
+          "elapsed": 17.99,
+          "added_bytes": 2465792,
+          "finished": 0
+        },
+        {
+          "elapsed": 18.244,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 18.495,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 18.751,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 19.007,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 19.258,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 19.514,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 19.77,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 20.024,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 20.279,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 20.534,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 20.785,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 21.04,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 21.291,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 21.546,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 21.798,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 22.052,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 22.305,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 22.56,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 22.816,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 23.071,
+          "added_bytes": 2473984,
+          "finished": 0
+        },
+        {
+          "elapsed": 23.326,
+          "added_bytes": 2486272,
+          "finished": 1
+        },
+        {
+          "elapsed": 23.578,
+          "added_bytes": 2486272,
+          "finished": 1
+        },
+        {
+          "elapsed": 23.833,
+          "added_bytes": 2486272,
+          "finished": 1
+        },
+        {
+          "elapsed": 24.088,
+          "added_bytes": 2486272,
+          "finished": 1
+        },
+        {
+          "elapsed": 24.341,
+          "added_bytes": 2494464,
+          "finished": 1
+        },
+        {
+          "elapsed": 24.595,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 24.85,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 25.104,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 25.356,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 25.607,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 25.862,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 26.115,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 26.365,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 26.618,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 26.871,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 27.126,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 27.378,
+          "added_bytes": 2502656,
+          "finished": 1
+        },
+        {
+          "elapsed": 27.629,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 27.882,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 28.135,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 28.391,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 28.646,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 28.902,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 29.157,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 29.412,
+          "added_bytes": 2514944,
+          "finished": 2
+        },
+        {
+          "elapsed": 29.667,
+          "added_bytes": 2527232,
+          "finished": 3
+        },
+        {
+          "elapsed": 29.921,
+          "added_bytes": 2527232,
+          "finished": 3
+        },
+        {
+          "elapsed": 30.177,
+          "added_bytes": 2527232,
+          "finished": 3
+        },
+        {
+          "elapsed": 30.429,
+          "added_bytes": 2527232,
+          "finished": 3
+        },
+        {
+          "elapsed": 30.679,
+          "added_bytes": 2527232,
+          "finished": 3
+        },
+        {
+          "elapsed": 30.935,
+          "added_bytes": 2531328,
+          "finished": 4
+        }
+      ]
+    },
+    "pip-1": {
+      "checkpoints": {
+        "before": {
+          "container_used_bytes": 58662912,
+          "added_bytes": 0,
+          "range_bytes": [
+            58662912,
+            58662912
+          ]
+        },
+        "ready": {
+          "container_used_bytes": 179441664,
+          "added_bytes": 120778752,
+          "range_bytes": [
+            179441664,
+            179441664
+          ]
+        },
+        "edited": {
+          "container_used_bytes": 179474432,
+          "added_bytes": 120811520,
+          "range_bytes": [
+            179474432,
+            179474432
+          ]
+        },
+        "after": {
+          "container_used_bytes": 58671104,
+          "added_bytes": 8192,
+          "range_bytes": [
+            58671104,
+            58671104
+          ]
+        }
+      },
+      "edited_dirs": [
+        {
+          "workspace": {
+            "logical_bytes": 26858721,
+            "allocated_bytes": 29569024,
+            "private_bytes": 29569024,
+            "file_count": 1171
+          },
+          "env": {
+            "logical_bytes": 26600223,
+            "allocated_bytes": 29212672,
+            "private_bytes": 29212672,
+            "file_count": 1128
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26858587,
+            "allocated_bytes": 29569024,
+            "private_bytes": 29569024,
+            "file_count": 1171
+          },
+          "env": {
+            "logical_bytes": 26600223,
+            "allocated_bytes": 29212672,
+            "private_bytes": 29212672,
+            "file_count": 1128
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26858852,
+            "allocated_bytes": 29569024,
+            "private_bytes": 29569024,
+            "file_count": 1171
+          },
+          "env": {
+            "logical_bytes": 26600223,
+            "allocated_bytes": 29212672,
+            "private_bytes": 29212672,
+            "file_count": 1128
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26858360,
+            "allocated_bytes": 29569024,
+            "private_bytes": 29569024,
+            "file_count": 1171
+          },
+          "env": {
+            "logical_bytes": 26600223,
+            "allocated_bytes": 29212672,
+            "private_bytes": 29212672,
+            "file_count": 1128
+          }
+        }
+      ]
+    },
+    "clone-1": {
+      "checkpoints": {
+        "before": {
+          "container_used_bytes": 58662912,
+          "added_bytes": 0,
+          "range_bytes": [
+            58662912,
+            58662912
+          ]
+        },
+        "ready": {
+          "container_used_bytes": 63889408,
+          "added_bytes": 5226496,
+          "range_bytes": [
+            63889408,
+            63889408
+          ]
+        },
+        "edited": {
+          "container_used_bytes": 63926272,
+          "added_bytes": 5263360,
+          "range_bytes": [
+            63926272,
+            63926272
+          ]
+        },
+        "after": {
+          "container_used_bytes": 58662912,
+          "added_bytes": 0,
+          "range_bytes": [
+            58662912,
+            58662912
+          ]
+        }
+      },
+      "edited_dirs": [
+        {
+          "workspace": {
+            "logical_bytes": 26853795,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26853661,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26853926,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26853434,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        }
+      ]
+    },
+    "copy-1": {
+      "checkpoints": {
+        "before": {
+          "container_used_bytes": 58646528,
+          "added_bytes": 0,
+          "range_bytes": [
+            58646528,
+            58646528
+          ]
+        },
+        "ready": {
+          "container_used_bytes": 64188416,
+          "added_bytes": 5541888,
+          "range_bytes": [
+            64188416,
+            64188416
+          ]
+        },
+        "edited": {
+          "container_used_bytes": 64217088,
+          "added_bytes": 5570560,
+          "range_bytes": [
+            64217088,
+            64217088
+          ]
+        },
+        "after": {
+          "container_used_bytes": 58662912,
+          "added_bytes": 16384,
+          "range_bytes": [
+            58662912,
+            58662912
+          ]
+        }
+      },
+      "edited_dirs": [
+        {
+          "workspace": {
+            "logical_bytes": 26853795,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26853661,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26853926,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        },
+        {
+          "workspace": {
+            "logical_bytes": 26853434,
+            "allocated_bytes": 29560832,
+            "private_bytes": 749568,
+            "file_count": 1172
+          },
+          "env": {
+            "logical_bytes": 26595297,
+            "allocated_bytes": 29204480,
+            "private_bytes": 393216,
+            "file_count": 1129
+          }
+        }
+      ]
+    }
+  },
+  "savings_vs_controls": {
+    "pip-1": {
+      "bytes": 118329344,
+      "pct": 97.94541447703
+    },
+    "clone-1": {
+      "bytes": 2781184,
+      "pct": 52.84046692607004
+    },
+    "copy-1": {
+      "bytes": 3088384,
+      "pct": 55.44117647058824
+    }
+  },
+  "conflict_check": {
+    "base": "99848574a99ac5814edf9f2dfe6d9a76badca991",
+    "patches": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "missing": [],
+    "overlaps": [],
+    "conflicts": []
+  },
+  "combined_test_result": "test_cumulative_summary_overrides_turns_and_ignores_malformed_counts (test_dogfood_usage.ReadUsageTests.test_cumulative_summary_overrides_turns_and_ignores_malformed_counts) ... ok\ntest_adaptive_capacity_respects_job_cap (test_dogfood_governor.GovernorTests.test_adaptive_capacity_respects_job_cap) ... ok\ntest_disk_budget_pause_stays_latched (test_dogfood_governor.GovernorTests.test_disk_budget_pause_stays_latched) ... ok\ntest_retry_clears_task_usage_and_preserves_audit_usage (test_dogfood_journal.JournalRetryTest.test_retry_clears_task_usage_and_preserves_audit_usage) ... ok\ntest_verified_page_then_edited_file (test_dogfood_mcp.ReadPatchTest.test_verified_page_then_edited_file) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nOK\n"
+}

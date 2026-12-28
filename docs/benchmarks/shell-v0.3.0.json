@@ -1,0 +1,62 @@
+{
+  "version": "0.3.0",
+  "platform": "macOS arm64, APFS",
+  "command": "python3 scripts/benchmark.py --tasks 100 --jobs 8 --payload-mib 128",
+  "workload": "Local shell tasks. The script validates all patches and teardown. Volume deltas include other activity on the machine.",
+  "runs": [
+    {
+      "tasks": 100,
+      "jobs": 8,
+      "payload_mib": 128,
+      "elapsed_seconds": 5.727,
+      "tasks_per_second": 17.46,
+      "patch_bytes": 16492,
+      "volume_used_delta_bytes": 5455872
+    },
+    {
+      "tasks": 100,
+      "jobs": 8,
+      "payload_mib": 128,
+      "elapsed_seconds": 2.96,
+      "tasks_per_second": 33.79,
+      "patch_bytes": 16492,
+      "volume_used_delta_bytes": 806912
+    }
+  ],
+  "simultaneous": {
+    "description": "Separate run with the downloaded CLI wheel on a dedicated 2 GiB APFS sparse image. A one-file Git repository had one 128 MiB ignored payload under node_modules before launch. Each task changed a tracked text file, signalled readiness outside the volume and waited at a barrier, leaving the payload untouched. The active sample includes 100 workspaces, the seed and job journal. After release, all patches were checked with git apply --check, and no workspaces or seed remained. Each checkpoint uses the median of five statvfs readings cross-checked with diskutil.",
+    "options": "-n 100 -j 100 --fixed-jobs",
+    "payload_mib": 128,
+    "before": {
+      "bytes_used": 142811136,
+      "range": [
+        142811136,
+        142811136
+      ],
+      "diskutil": 142811136
+    },
+    "ready_after_seconds": 1.13,
+    "active": {
+      "bytes_used": 143970304,
+      "range": [
+        143970304,
+        143970304
+      ],
+      "diskutil": 143970304
+    },
+    "inodes": 100,
+    "payload_private_bytes": 0,
+    "payload_logical_bytes": 13421772800,
+    "after": {
+      "bytes_used": 143437824,
+      "range": [
+        143437824,
+        143437824
+      ],
+      "diskutil": 143437824
+    },
+    "verified_patches": 100,
+    "active_delta_bytes": 1159168,
+    "after_delta_bytes": 626688
+  }
+}
