@@ -20,6 +20,7 @@ Run parallel coding agents from one Git commit. Each gets a private workspace wi
 - **Cleanup** now handles read-only dependency directories during retries and teardown while preserving source permissions.
 - **Patch verification** checks the recorded SHA-256 digest during recovery, restore, conflict checks and remote transfers. New snapshots also record a digest. Older snapshots still use Git tree verification.
 - **Recovery** verifies archived patches after an interrupted retry. Garbage collection reports incomplete journals and continues checking other batches.
+- **Releases** use PyPI Trusted Publishing. GitHub Actions verifies the signed distributions and checks the source archive for POSIX pax headers.
 
 ## Install
 
@@ -270,7 +271,7 @@ This is an independent tool. For interactive workspace management and branch ext
 ```sh
 python3 -m unittest discover -v
 uv run --no-project --python 3.12 --with mcp==2.4.1 python -m unittest tests.test_mcp -v
-uv build
+uvx --from uv==0.14.0 uv build
 ```
 
 ## License

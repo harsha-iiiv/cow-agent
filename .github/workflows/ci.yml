@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Publish a signed release from main (vX.Y.Z). Leave empty for tests."
+        description: "Release from main (vX.Y.Z). Public releases also publish to PyPI. Leave empty for tests."
         required: false
         type: string
       confirm_public_release:
@@ -40,8 +40,8 @@ jobs:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.9.10"
-          checksum: ${{ runner.os == 'Linux' && '440c4215b171e64061d65d16a23753dd25c29a7f7b1b0446c9e9aed0fa372f27' || 'af171d5a4eb1c502819de32740aa811ff71851b1f5ec2d8bd0dda302ed9554c2' }}
+          version: "0.14.0"
+          checksum: ${{ runner.os == 'Linux' && '5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9' || '9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1' }}
           enable-cache: false
       - name: Scan Git history for secrets
         if: runner.os == 'Linux'
@@ -119,6 +119,8 @@ jobs:
     needs: gate
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag != ''
     environment: release
+    outputs:
+      pypi_artifact: ${{ steps.packages.outputs.artifact-id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -167,7 +169,7 @@ jobs:
           printf '%s\n' "$PRIVATE_KEY" > "$RUNNER_TEMP/key"
           unset PRIVATE_KEY
           python3 scripts/release.py sign dist --tag "$TAG" --commit "$GITHUB_SHA" --private-key "$RUNNER_TEMP/key" --public-key docs/release_ed25519.pub
-      - name: Verify downloaded draft before publishing
+      - name: Create and verify the GitHub draft
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_VISIBILITY: ${{ steps.audience.outputs.visibility }}
@@ -176,6 +178,61 @@ jobs:
           gh release create "$TAG" --target "$GITHUB_SHA" --title "cow-agent $TAG" --generate-notes --draft dist/*
           gh release download "$TAG" --dir "$RUNNER_TEMP/download"
           python3 scripts/release.py verify "$RUNNER_TEMP/download" --tag "$TAG" --commit "$GITHUB_SHA" --public-key docs/release_ed25519.pub
+      - name: Stage the verified public distributions
+        if: steps.audience.outputs.visibility == 'public'
+        id: packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pypi-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/download/*.whl
+            ${{ runner.temp }}/download/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish the verified GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_VISIBILITY: ${{ steps.audience.outputs.visibility }}
+        run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = "$EXPECTED_VISIBILITY"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           gh release edit "$TAG" --draft=false --latest
+
+  pypi:
+    name: Publish to PyPI
+    needs: release
+    if: needs.release.outputs.pypi_artifact != '' && github.repository == 'harsha-iiiv/cow-agent' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/cow-agent-cli/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.release.outputs.pypi_artifact }}
+          merge-multiple: true
+          path: dist
+      - name: Record expected distribution hashes
+        working-directory: dist
+        run: sha256sum *.whl *.tar.gz > "$RUNNER_TEMP/expected"
+      - name: Publish with PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true
+      - name: Verify both PyPI file hashes, including on retry
+        env:
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          for attempt in {1..8}; do
+            if curl -fsS --max-time 15 "https://pypi.org/pypi/cow-agent-cli/${TAG#v}/json" |
+              jq -r '.urls[] | select(.yanked == false) | "\(.digests.sha256)  \(.filename)"' |
+              sort | diff - <(sort "$RUNNER_TEMP/expected"); then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::PyPI files differ from the verified GitHub release"
+          exit 1

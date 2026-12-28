@@ -1,12 +1,14 @@
 """Build an in-toto provenance statement and verify privately signed release files."""
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 import tempfile
 from zipfile import ZipFile
 
@@ -42,10 +44,24 @@ def check_files(directory, files):
         raise ValueError("Use an isolated release directory containing only the expected files")
 
 
+def check_source_headers(source):
+    """Check both the optional pax extension and each regular tar header."""
+    with tarfile.open(source, "r:gz") as archive, gzip.open(source, "rb") as raw:
+        if not archive.getmembers():
+            raise ValueError("Empty source distribution")
+        for member in archive:
+            # tarfile accepts GNU headers as well, so inspect the on-disk magic.
+            for offset in sorted({member.offset, member.offset_data - tarfile.BLOCKSIZE}):
+                raw.seek(offset + 257)
+                if raw.read(8) != tarfile.POSIX_MAGIC:
+                    raise ValueError(f"Expected a POSIX pax header for {member.name}")
+
+
 def prepare(directory, tag, commit):
     files = payload(directory, tag)
-    wheel, _, sbom, formula = files
+    wheel, source, sbom, formula = files
     check_files(directory, files[:-1])
+    check_source_headers(source)
     distribution = wheel.name.split("-", 1)[0]
     name = distribution.replace("_", "-")
     with ZipFile(wheel) as archive:
