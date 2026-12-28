@@ -4,6 +4,8 @@ Run parallel coding agents in separate copy-on-write workspaces. Each task start
 
 After each task, cow-agent saves a Git patch, replays it against the starting commit and verifies the resulting tree before removing the workspace. A local SQLite journal supports retries and interrupted batch recovery.
 
+**[Version 0.3.2](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.2)** handles read-only dependency directories during cleanup, checks recorded patch digests during recovery and restore, and lets garbage collection continue past incomplete journals.
+
 ## Install
 
 Use Python 3.9 or later, Git 2.31 or later and a filesystem that supports cloning. Supported setups include macOS on APFS and Linux on Btrfs or reflink-enabled XFS.
@@ -13,7 +15,7 @@ uv tool install cow-agent-cli
 cow-agent --version
 ```
 
-Alternatively, run `python -m pip install cow-agent-cli` inside a virtual environment. The core CLI uses the Python standard library.
+Alternatively, run `python -m pip install --upgrade cow-agent-cli` inside a virtual environment. For an existing uv installation, run `uv tool upgrade cow-agent-cli`. The core CLI uses the Python standard library.
 
 ## Try four tasks
 

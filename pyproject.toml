@@ -1,10 +1,10 @@
 [build-system]
-requires = ["uv_build>=0.9.10,<0.15"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [project]
 name = "cow-agent-cli"
-version = "0.3.1"
+version = "0.3.2"
 description = "Run recoverable parallel jobs in copy-on-write clones and collect verified Git patches"
 readme = "docs/PYPI.md"
 license = "MIT"
