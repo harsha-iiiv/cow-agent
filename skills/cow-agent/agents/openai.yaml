@@ -1,0 +1,4 @@
+interface:
+  display_name: "cow-agent"
+  short_description: "Run parallel tasks and review verified Git patches"
+  default_prompt: "Use $cow-agent to run the two-worker demo in this repository and show me the patches without applying them."

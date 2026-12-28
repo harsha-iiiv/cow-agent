@@ -1,6 +1,7 @@
 # ![cow-agent — Copy-on-write workspaces for coding agents](docs/assets/cow-agent.png)
 
 <p align="center">
+  <a href="#agent-skill">Agent skill</a> &nbsp; · &nbsp;
   <a href="#install"><strong>Install</strong></a> &nbsp; · &nbsp;
   <a href="#quickstart">Quickstart</a> &nbsp; · &nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp; · &nbsp;
@@ -26,6 +27,39 @@ When many workers finish together, cow-agent now queues their writes to the batc
 - **Patch verification** checks the recorded SHA-256 digest during recovery, restore, conflict checks and remote transfers. New snapshots also record a digest. Older snapshots still use Git tree verification.
 - **Recovery** verifies archived patches after an interrupted retry. Garbage collection reports incomplete journals and continues checking other batches.
 - **Releases** use PyPI Trusted Publishing. GitHub Actions verifies the signed distributions and checks the source archive for POSIX pax headers.
+
+</details>
+
+## Agent skill
+
+Ask your coding assistant to run tasks in separate workspaces and show you the patches. You’ll need a Git repository with a commit, a [supported filesystem](#install), and either [uv](https://docs.astral.sh/uv/) or cow-agent v0.3.3 or later. The skill can run the CLI on demand through `uvx`.
+
+**1. Add the skill.** With Node.js installed, run this once for your user account. Select your assistant if prompted.
+
+```sh
+npx skills add harsha-iiiv/cow-agent --skill cow-agent -g
+```
+
+For a specific client, append `-a codex`, `-a claude-code`, `-a gemini-cli` or `-a cursor`. To share the skill with one project, replace `-g` with `--project` and run the command in that repository.
+
+**2. Try it in a new chat.** In Codex, paste this prompt. For Claude Code, start with `/cow-agent`. Other clients can use the skill name in plain language.
+
+> $cow-agent Run the two-worker demo here. Show me both patches and check whether they apply together. Leave my checkout untouched.
+
+The demo uses two shell workers, so it requires no additional model calls. Expect two small patches, one for `cow-demo-1.txt` and one for `cow-demo-2.txt`, plus the directory where you can review them.
+
+**3. Give it real work.** With Codex CLI installed and signed in, try this in a trusted repository.
+
+> $cow-agent Run two Codex workers in parallel. Have one write overview.md and the other write testing.md. Show me both patches and check for conflicts. Leave them unapplied.
+
+Workers start from committed `HEAD` and use your local permissions by default. The skill uses your assistant’s terminal. [Read the skill](skills/cow-agent/SKILL.md) · [MCP setup](#mcp-server)
+
+<details>
+<summary><strong>Use a single instruction with an assistant that reads AGENTS.md</strong></summary>
+
+With the [CLI installed](#install), add this paragraph to your project instructions if you want a lightweight alternative to installing the skill.
+
+> When I ask for cow-agent, run independent tasks from committed HEAD using `cow-agent -n COUNT -j SLOTS -- COMMAND`. Use the one-based `AGENT_INDEX` to assign different tasks. Report the printed batch directory, inspect `cow-agent status` and `cow-agent conflicts`, and check the selected patches together with `git apply --check`. Apply changes only when requested.
 
 </details>
 
@@ -86,10 +120,15 @@ git apply "$batch/1.patch"
 
 ### Run coding agents
 
-Commit a `TASKS.md` with numbered tasks. With Codex CLI installed and authenticated, give each agent its own task using the one-based `AGENT_INDEX`.
+With Codex CLI installed and authenticated, pass independent prompts as arguments. The one-based `AGENT_INDEX` selects a different prompt in each workspace.
 
 ```sh
-cow-agent -n 4 -j 4 -- sh -c 'codex exec "Complete task $AGENT_INDEX from TASKS.md"'
+cow-agent -n 2 -j 2 -- sh -ec '
+  shift "$((AGENT_INDEX - 1))"
+  exec codex exec --ephemeral --sandbox workspace-write --no-subagents -- "${1}"
+' worker \
+  'Write only overview.md with a short overview of this repository.' \
+  'Write only testing.md with instructions for running the project tests.'
 ```
 
 Open `cow-agent dashboard` in another terminal to follow progress. The [usage guide](docs/dashboard.md#usage-reports) covers Codex, Claude Code, Gemini CLI, and custom commands.
