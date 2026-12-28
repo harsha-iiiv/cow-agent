@@ -9,11 +9,11 @@ After each task, cow-agent saves a Git patch, replays it against the starting co
 Use Python 3.9 or later, Git 2.31 or later and a filesystem that supports cloning. Supported setups include macOS on APFS and Linux on Btrfs or reflink-enabled XFS.
 
 ```sh
-uv tool install cow-agent
+uv tool install cow-agent-cli
 cow-agent --version
 ```
 
-Alternatively, run `python -m pip install cow-agent` inside a virtual environment. The core CLI uses the Python standard library.
+Alternatively, run `python -m pip install cow-agent-cli` inside a virtual environment. The core CLI uses the Python standard library.
 
 ## Try four tasks
 
@@ -43,7 +43,7 @@ Replace the shell command with your agent CLI. Each worker receives a one-based 
 The stdio server requires Python 3.11 or later. Install the extra and configure a trusted MCP client to launch the second command.
 
 ```sh
-uv tool install --python 3.12 --force 'cow-agent[mcp]'
+uv tool install --python 3.12 --force 'cow-agent-cli[mcp]'
 cow-agent mcp --repo /absolute/path/to/repo
 ```
 

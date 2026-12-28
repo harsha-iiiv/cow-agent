@@ -88,10 +88,10 @@ jobs:
           TMPDIR: ${{ runner.temp }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          uv pip list --python "$RUNNER_TEMP/package/bin/python" --exclude cow-agent --format freeze > "$RUNNER_TEMP/requirements.txt"
+          uv pip list --python "$RUNNER_TEMP/package/bin/python" --exclude cow-agent-cli --format freeze > "$RUNNER_TEMP/requirements.txt"
           uvx --python 3.12 pip-audit@2.10.1 --strict --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt"
           uvx --python 3.12 --from cyclonedx-bom==9.0.2 cyclonedx-py environment --validate --short-PURLs --output-reproducible --pyproject pyproject.toml -o dist/sbom.cdx.json "$RUNNER_TEMP/package/bin/python"
-          version=$(python -c 'from importlib.metadata import version; print(version("cow-agent"))')
+          version=$(python -c 'from importlib.metadata import version; print(version("cow-agent-cli"))')
           tag="${RELEASE_TAG:-v$version}"
           python scripts/release.py prepare dist --tag "$tag" --commit "$GITHUB_SHA"
           ruby -c dist/cow-agent.rb

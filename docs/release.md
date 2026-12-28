@@ -48,10 +48,11 @@ The verifier checks the OpenSSH signature, exact contents of the manifest, file 
 
 ## Install
 
-After verification, install the wheel with the optional MCP server.
+After verification, install the wheel with the optional MCP server. The v0.3.0 archive uses the original `cow_agent` filename. Starting with v0.3.1, the PyPI distribution is `cow-agent-cli` and wheel filenames start with `cow_agent_cli`.
 
 ```sh
-uv tool install --python 3.12 --force "./dist/$tag/cow_agent-${tag#v}-py3-none-any.whl[mcp]"
+wheel=$(find "./dist/$tag" -name '*.whl')
+uv tool install --python 3.12 --force "${wheel}[mcp]"
 cow-agent --version
 ```
 

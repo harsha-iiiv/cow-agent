@@ -22,12 +22,17 @@ class ReleaseTests(unittest.TestCase):
         self.tag = "v2.3.4"
         wheel, source, self.sbom, self.formula = release.payload(self.bundle, self.tag)
         with ZipFile(wheel, "w") as archive:
-            archive.writestr("cow_agent-2.3.4.dist-info/METADATA", "Name: cow-agent\nVersion: 2.3.4\n")
+            archive.writestr("cow_agent_cli-2.3.4.dist-info/METADATA", "Name: cow-agent-cli\nVersion: 2.3.4\n")
         source.write_bytes(b"fixture")
         self.sbom.write_text(json.dumps({
-            "metadata": {"component": {"name": "cow-agent", "version": "2.3.4"}},
+            "metadata": {"component": {"name": "cow-agent-cli", "version": "2.3.4"}},
             "components": [{"name": "mcp"}],
         }))
+
+    def test_existing_release_keeps_original_artifact_names(self):
+        wheel, source, _, _ = release.payload(self.bundle, "v0.3.0")
+        self.assertEqual(wheel.name, "cow_agent-0.3.0-py3-none-any.whl")
+        self.assertEqual(source.name, "cow_agent-0.3.0.tar.gz")
 
     def test_provenance_pins_exact_artifacts_and_source(self):
         release.prepare(self.bundle, self.tag, self.commit)

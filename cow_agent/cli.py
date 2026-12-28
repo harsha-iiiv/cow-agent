@@ -19,7 +19,7 @@ from cow_agent.workspace import git, git_path
 
 def version():
     try:
-        return importlib.metadata.version("cow-agent")
+        return importlib.metadata.version("cow-agent-cli")
     except importlib.metadata.PackageNotFoundError:
         return "source checkout"
 
@@ -117,7 +117,7 @@ def serve_mcp():
     except ModuleNotFoundError as error:
         if error.name != "mcp":
             raise
-        parser.error("Install cow-agent with the [mcp] extra. See the MCP section in the README.")
+        parser.error("Install cow-agent-cli with the [mcp] extra. See the MCP section in the README.")
     repo, output = repository(args.repo.expanduser(), args.output)
     policy_path = args.policy.expanduser().absolute() if args.policy else None
     default = Path.home() / ".config/cow-agent/policy.json"

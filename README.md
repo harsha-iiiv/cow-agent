@@ -6,7 +6,7 @@
   <a href="#benchmarks">Benchmarks</a> &nbsp; · &nbsp;
   <a href="#mcp-server">MCP</a> &nbsp; · &nbsp;
   <a href="docs/dashboard.md">Dashboard</a> &nbsp; · &nbsp;
-  <a href="https://pypi.org/project/cow-agent/">PyPI</a> &nbsp; · &nbsp;
+  <a href="https://pypi.org/project/cow-agent-cli/">PyPI</a> &nbsp; · &nbsp;
   <a href="LICENSE">MIT</a>
 </p>
 
@@ -16,10 +16,10 @@ Run parallel coding agents from one Git commit. Each gets a private workspace wi
 
 ## Install
 
-Install [cow-agent from PyPI](https://pypi.org/project/cow-agent/) with [uv](https://docs.astral.sh/uv/).
+Install [cow-agent-cli from PyPI](https://pypi.org/project/cow-agent-cli/) with [uv](https://docs.astral.sh/uv/). The executable is `cow-agent`.
 
 ```sh
-uv tool install cow-agent
+uv tool install cow-agent-cli
 cow-agent --version
 ```
 
@@ -35,7 +35,7 @@ cow-agent --version
 In an activated virtual environment, install with pip.
 
 ```sh
-python -m pip install cow-agent
+python -m pip install cow-agent-cli
 ```
 
 From a checkout of this repository, build and install locally.
@@ -221,7 +221,7 @@ Preview cleanup with `cow-agent gc --older-than-days 7`. Add `--apply` to export
 Use Python 3.11 or later. Install the `mcp` extra to enable the stdio server.
 
 ```sh
-uv tool install --python 3.12 --force 'cow-agent[mcp]'
+uv tool install --python 3.12 --force 'cow-agent-cli[mcp]'
 cow-agent mcp --help
 ```
 
