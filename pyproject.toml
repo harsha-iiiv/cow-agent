@@ -33,4 +33,4 @@ Releases = "https://github.com/harsha-iiiv/cow-agent/releases"
 [tool.uv.build-backend]
 module-name = "cow_agent"
 module-root = ""
-source-include = ["README.md", "tests/*.py", "cow-agent", "docs/**", "scripts/*.py", "Formula/*.rb"]
+source-include = ["README.md", "tests/*.py", "cow-agent", "docs/**", "skills/**", "scripts/*.py", "Formula/*.rb"]
