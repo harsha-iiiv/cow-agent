@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import stat
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -33,11 +34,34 @@ def fingerprint(command):
     return hashlib.sha256(json.dumps(command, ensure_ascii=True).encode()).hexdigest()
 
 
-def digest(stream):
+def digest(stream, *, copy_to=None):
     checksum = hashlib.sha256()
     for block in iter(lambda: stream.read(1024 * 1024), b""):
         checksum.update(block)
+        if copy_to is not None:
+            copy_to.write(block)
     return checksum.hexdigest()
+
+
+def regular(path):
+    parent = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fd = os.open(path.name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
+    finally:
+        os.close(parent)
+    stream = os.fdopen(fd, "rb")
+    if not stat.S_ISREG(os.fstat(fd).st_mode):
+        stream.close()
+        raise ValueError(f"Expected a regular file at {path}")
+    return stream
+
+
+def copy_patch(path, target, expected_digest):
+    # Verify the exact bytes that Git will replay, even if the original is replaced.
+    with regular(path) as src, target.open("xb") as dst:
+        actual = digest(src, copy_to=dst)
+    if expected_digest is not None and actual != expected_digest:
+        raise ValueError(f"{path} differs from its recorded patch digest")
 
 
 @contextmanager
@@ -131,7 +155,7 @@ class Journal:
             fields["finished"] = time.time()
         if tree is not None:
             fields["tree"] = tree
-            with (self.folder / f"{number}.patch").open("rb") as stream:
+            with regular(self.folder / f"{number}.patch") as stream:
                 fields["patch_digest"] = digest(stream)
         for key in ("provider", "input_tokens", "output_tokens", "cost_usd"):
             if usage and key in usage:
@@ -143,7 +167,10 @@ class Journal:
 
     def read(self, private=False):
         with self.connect() as db:
-            batch = dict(db.execute("SELECT * FROM batch").fetchone())
+            row = db.execute("SELECT * FROM batch").fetchone()
+            if row is None:
+                raise ValueError("Batch journal initialization was interrupted")
+            batch = dict(row)
             if batch["id"] != self.folder.name:
                 raise ValueError("Batch name does not match its journal")
             batch["tasks"] = [dict(row) for row in db.execute("SELECT * FROM tasks ORDER BY number")]

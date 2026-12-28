@@ -11,6 +11,8 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
+from cow_agent.history import SCHEMA
+
 
 BIN = os.environ.get("COW_AGENT_TEST_BIN")
 CLI = [BIN] if BIN else [sys.executable, (Path(__file__).resolve().parents[1] / "cow-agent")]
@@ -88,6 +90,70 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(info["tasks"][0]["state"], "timed_out")
         self.assertIn("+unfinished", (batch / "1.patch").read_text())
         self.assertFalse((batch / "work-1").exists())
+
+    def test_read_only_dependencies_are_cleaned_after_retries(self):
+        package = self.repo / "node_modules" / "dep"
+        package.mkdir(parents=True)
+        (package / "payload").write_text("shared")
+        (package / "link").symlink_to(self.repo)
+        package.chmod(0o555)
+        self.addCleanup(package.chmod, 0o755)
+        source_mode = self.repo.stat().st_mode
+        batch = self.launch("--retries", "1", "--", "sh", "-ec", """
+            test -r node_modules/dep/payload
+            echo "$AGENT_ATTEMPT" > file
+            test "$AGENT_ATTEMPT" = 2
+        """)
+        self.assertFalse((batch / "seed").exists())
+        self.assertFalse((batch / "work-1").exists())
+        self.assertIn("+1\n", (batch / "attempts/1-1.patch").read_text())
+        self.assertIn("+2\n", (batch / "1.patch").read_text())
+        self.assertEqual(self.repo.stat().st_mode, source_mode)
+        self.assertEqual(package.stat().st_mode & 0o777, 0o555)
+        self.assertEqual((package / "payload").read_text(), "shared")
+
+    def test_recovery_and_resume_reject_modified_patch_even_if_tree_matches(self):
+        command = ["sh", "-ec", "echo edited > file"]
+        batch = self.launch("--", *command)
+        patch = batch / "1.patch"
+        original = patch.read_bytes()
+        patch.write_bytes(b"Unexpected header\n" + original)
+        self.git("apply", "--check", patch)
+        self.cli("recover", batch, expected=1)
+        self.cli("resume", batch, "--", *command, expected=1)
+        patch.write_bytes(original)
+        self.cli("resume", batch, "--", *command)
+        self.assertEqual(json.loads(self.cli("status", batch))["tasks"][0]["attempt"], 1)
+
+    def test_resume_after_interrupted_retry_checks_archived_patch(self):
+        command = ["sh", "-ec", 'echo "$AGENT_ATTEMPT" > file']
+        batch = self.launch("--", *command)
+        with closing(sqlite3.connect(batch / "jobs.db")) as db:
+            db.execute("UPDATE tasks SET state='retrying'")
+            db.commit()
+        archive = batch / "attempts/1-1.patch"
+        archive.parent.mkdir()
+        (batch / "1.patch").rename(archive)
+        original = archive.read_bytes()
+        archive.write_bytes(b"Unexpected header\n" + original)
+        self.cli("resume", batch, "--", *command, expected=1)
+        self.assertFalse((batch / "1.patch").exists())
+        archive.write_bytes(original)
+        self.cli("resume", batch, "--", *command)
+        self.assertIn("+2\n", (batch / "1.patch").read_text())
+        self.assertEqual(archive.read_bytes(), original)
+
+    def test_gc_reports_incomplete_journal_and_continues(self):
+        partial = self.output / "batch-partial"
+        partial.mkdir(parents=True)
+        (partial / "jobs.lock").touch()
+        with closing(sqlite3.connect(partial / "jobs.db")) as db:
+            db.executescript(SCHEMA)
+        item, = json.loads(self.cli("gc", "--output", self.output, "--apply", expected=1))
+        self.assertEqual(item["path"], str(partial))
+        self.assertIn("interrupted", item["error"])
+        self.assertTrue((partial / "jobs.db").exists())
+        self.cli("--output", self.output, "--retention-days", "1", "--", "true")
 
     def test_supervisor_crash_lease_recovery_and_resume(self):
         # The child exits voluntarily after the test observes the inherited lease.

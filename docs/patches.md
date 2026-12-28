@@ -2,6 +2,8 @@
 
 Use the printed batch directory and a one-based agent number. Keep the batch journal, source repository and original commit available. Each command prints JSON on success.
 
+Keep original patches intact and edit a separate copy. When the journal contains a SHA-256 digest, cow-agent checks the patch bytes before replay. Even a comment Git ignores changes the digest. Older snapshots with only a recorded tree ID still use Git tree verification.
+
 ```sh
 batch=/absolute/path/to/batch-abc
 cow-agent conflicts "$batch"

@@ -5,6 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from cow_agent.history import digest, regular
 from cow_agent.storage import clone
 
 
@@ -135,10 +136,20 @@ def replay(repo, base, patch):
     return git(repo, "write-tree").decode().strip()
 
 
-def verify(source, base, patch):
+def verify(source, base, patch, expected_digest=None):
     with tempfile.TemporaryDirectory(dir=patch.parent, prefix=".verify-") as directory:
         repo = Path(directory)
         init_repo(source, repo, base)
+        if expected_digest is not None:
+            # Pin the bytes across hashing and replay without duplicating a large patch.
+            if not patch.is_file() or patch.is_symlink():
+                raise ValueError(f"Expected a regular patch at {patch}")
+            saved = repo / "result.patch"
+            clone(patch, saved)
+            with regular(saved) as stream:
+                if digest(stream) != expected_digest:
+                    raise ValueError(f"{patch} differs from its recorded patch digest")
+            patch = saved
         return replay(repo, base, patch)
 
 

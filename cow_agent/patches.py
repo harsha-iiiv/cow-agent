@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import re
-import shutil
 import stat
 import subprocess
 import tempfile
@@ -12,27 +11,8 @@ from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 
-from cow_agent.history import Journal
+from cow_agent.history import Journal, copy_patch, digest, regular
 from cow_agent.workspace import export, git, init_repo, prepare, replay
-
-
-def regular(path):
-    parent = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-    try:
-        fd = os.open(path.name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=parent)
-    finally:
-        os.close(parent)
-    stream = os.fdopen(fd, "rb")
-    if not stat.S_ISREG(os.fstat(fd).st_mode):
-        stream.close()
-        raise ValueError(f"Expected a regular file at {path}")
-    return stream
-
-
-def copy_patch(path, target):
-    # Replay and restore the same bytes even if a writer replaces the original.
-    with regular(path) as src, target.open("xb") as dst:
-        shutil.copyfileobj(src, dst)
 
 
 def verify_patch(repo, base, patch, expected):
@@ -70,7 +50,7 @@ class Batch:
         info = self.journal.read()
         self.source = Path(info["source"])
         self.base = info["base"]
-        self.trees = {task["number"]: task["tree"] for task in info["tasks"]}
+        self.tasks = {task["number"]: task for task in info["tasks"]}
         if self.source.resolve(strict=True) != self.source or (self.source / ".git").is_symlink():
             raise ValueError("Refusing linked source repository")
         if self.folder.is_relative_to(self.source):
@@ -87,14 +67,14 @@ class Batch:
         owners = defaultdict(list)
         trees = {}
         missing = []
-        for number, expected in self.trees.items():
+        for number, task in self.tasks.items():
             patch = temp / f"{number}.patch"
             try:
-                copy_patch(self.folder / patch.name, patch)
+                copy_patch(self.folder / patch.name, patch, task["patch_digest"])
             except FileNotFoundError:
                 missing.append(number)
                 continue
-            trees[number], paths = verify_patch(repo, self.base, patch, expected)
+            trees[number], paths = verify_patch(repo, self.base, patch, task["tree"])
             for name in paths:
                 owners[name].append(number)
 
@@ -134,19 +114,21 @@ class Batch:
             if not os.path.samestat(before, after) or before.st_mtime_ns != after.st_mtime_ns:
                 raise ValueError("Workspace changed during snapshot. Retry with a stable workspace.")
         else:
-            copy_patch(self.folder / f"{number}.patch", patch)
-            expected = self.trees[number]
+            task = self.tasks[number]
+            copy_patch(self.folder / f"{number}.patch", patch, task["patch_digest"])
+            expected = task["tree"]
         repo = temp / "repo"
         init_repo(self.source, repo, self.base)
         tree, _ = verify_patch(repo, self.base, patch, expected)
         patch.chmod(0o400)
         with patch.open("rb") as stream:
             os.fsync(stream.fileno())
+            patch_digest = digest(stream)
         # Publish atomically without replacing a concurrent snapshot of the same name.
         fd = os.open(target.parent, os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
             with self.journal.connect(write=True) as db:
-                self.journal.event(db, "snapshot", number, name=name, tree=tree)
+                self.journal.event(db, "snapshot", number, name=name, tree=tree, patch_digest=patch_digest)
                 os.link(patch, target.name, dst_dir_fd=fd)
         finally:
             os.close(fd)
@@ -163,20 +145,21 @@ class Batch:
         if dest.parent.stat().st_dev != self.source.stat().st_dev:
             raise ValueError("Restore on the same volume as the source repository")
         path = self.folder / f"{number}.patch"
-        expected = self.trees[number]
+        record = self.tasks[number]
         if name is not None:
             path = self.snapshot_path(number, name)
-            expected = next((row["details"]["tree"] for row in reversed(self.journal.events())
-                             if row["event"] == "snapshot" and row["number"] == number
-                             and row["details"]["name"] == name), None)
-            if expected is None:
+            record = next((row["details"] for row in reversed(self.journal.events())
+                           if row["event"] == "snapshot" and row["number"] == number
+                           and row["details"]["name"] == name), None)
+            if record is None:
                 raise ValueError(f"Unknown snapshot {name} for agent {number}")
 
         patch = temp / path.name
-        copy_patch(path, patch)
+        # Snapshots from earlier releases have only the tree ID.
+        copy_patch(path, patch, record.get("patch_digest"))
         repo = temp / "repo"
         init_repo(self.source, repo, self.base)
-        tree, _ = verify_patch(repo, self.base, patch, expected)
+        tree, _ = verify_patch(repo, self.base, patch, record["tree"])
         # Reserve DEST exclusively. Never recursively remove a user-selected path.
         dest.mkdir(mode=0o700)
         prepare(self.source, dest, self.base, caches=False)
@@ -214,7 +197,7 @@ def main(argv):
     os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                       GIT_OPTIONAL_LOCKS="0", GIT_NO_REPLACE_OBJECTS="1")
     batch = Batch(args.batch)
-    if args.command != "conflicts" and args.agent not in batch.trees:
+    if args.command != "conflicts" and args.agent not in batch.tasks:
         raise ValueError("Unknown agent number")
     with tempfile.TemporaryDirectory(dir=batch.folder, prefix=".patches-") as directory:
         temp = Path(directory)

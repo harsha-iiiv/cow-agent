@@ -166,6 +166,20 @@ class PatchTests(unittest.TestCase):
         saved.write_bytes(b"")
         self.command("restore", 1, self.root / "tampered", "--snapshot", "done", success=False)
 
+    def test_reject_changed_patch_bytes_even_if_git_ignores_them(self):
+        self.require_clone()
+        self.file.write_text("finished")
+        final = self.save(1)
+        saved = Path(self.command("snapshot", 1, "original")["patch"])
+        final.write_bytes(b"Unexpected header\n" + final.read_bytes())
+        self.command("restore", 1, self.dest, success=False)
+        self.command("conflicts", success=False)
+        self.command("snapshot", 1, "modified", success=False)
+        saved.chmod(0o600)
+        saved.write_bytes(final.read_bytes())
+        self.command("restore", 1, self.dest, "--snapshot", "original", success=False)
+        self.assertFalse(self.dest.exists())
+
     def test_existing_destinations_and_linked_or_invalid_paths_are_rejected(self):
         final = self.save(1)
         self.dest.mkdir()
