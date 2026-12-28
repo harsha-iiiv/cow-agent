@@ -7,7 +7,7 @@
   <a href="#mcp-server">MCP</a> &nbsp; · &nbsp;
   <a href="docs/dashboard.md">Dashboard</a> &nbsp; · &nbsp;
   <a href="https://pypi.org/project/cow-agent-cli/">PyPI</a> &nbsp; · &nbsp;
-  <a href="https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.2">v0.3.2</a> &nbsp; · &nbsp;
+  <a href="https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.3">v0.3.3</a> &nbsp; · &nbsp;
   <a href="LICENSE">MIT</a>
 </p>
 
@@ -15,12 +15,19 @@ Run parallel coding agents from one Git commit. Each gets a private workspace wi
 
 > **100 coding agents added 53.63 MiB** of workspace data on a MacBook. Replaying their edits in 100 Git worktrees added 156.12 MiB with uv clone and 2,906.21 MiB with pip. [See the benchmark and recovery results](#benchmarks).
 
-## What’s new in v0.3.2
+## What’s new in v0.3.3
+
+When many workers finish together, cow-agent now queues their writes to the batch’s SQLite journal. Workers can still run in parallel. In two replays of the [100-agent workload](#benchmarks), every task completed with its original patch digest, zero lock errors and zero leftover workspaces.
+
+<details>
+<summary><strong>Previous release · v0.3.2</strong></summary>
 
 - **Cleanup** now handles read-only dependency directories during retries and teardown while preserving source permissions.
 - **Patch verification** checks the recorded SHA-256 digest during recovery, restore, conflict checks and remote transfers. New snapshots also record a digest. Older snapshots still use Git tree verification.
 - **Recovery** verifies archived patches after an interrupted retry. Garbage collection reports incomplete journals and continues checking other batches.
 - **Releases** use PyPI Trusted Publishing. GitHub Actions verifies the signed distributions and checks the source archive for POSIX pax headers.
+
+</details>
 
 ## Install
 
@@ -54,7 +61,7 @@ From a checkout of this repository, build and install locally.
 uv tool install .
 ```
 
-The [signed v0.3.2 GitHub release](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.2) includes a [wheel](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.2/cow_agent_cli-0.3.2-py3-none-any.whl), [source archive](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.2/cow_agent_cli-0.3.2.tar.gz), Homebrew formula, software bill of materials, provenance and signed checksums. [Verification](docs/release.md#download-and-verify) · [Homebrew instructions](docs/release.md#install)
+The [signed v0.3.3 GitHub release](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.3) includes a [wheel](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.3/cow_agent_cli-0.3.3-py3-none-any.whl), [source archive](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.3/cow_agent_cli-0.3.3.tar.gz), Homebrew formula, software bill of materials, provenance and signed checksums. [Verification](docs/release.md#download-and-verify) · [Homebrew instructions](docs/release.md#install)
 
 </details>
 
@@ -104,9 +111,9 @@ On an 18 GiB Apple silicon MacBook, 100 agents each wrote a Python regression te
 | Git worktrees + uv `clone` | 156.12 MiB | 102.48 MiB | 65.65% |
 | **cow-agent v0.3.2** | **53.63 MiB** | — | — |
 
-**Recovery mattered in this run.** When the workers finished together, nine hit SQLite lock errors while recording their results. The batch exited with code 1. Running `cow-agent recover` took 8.06 seconds, preserved every patch byte for byte and removed all nine remaining workspaces.
+**On v0.3.2**, nine workers hit SQLite lock errors while recording their results. The batch exited with code 1. Running `cow-agent recover` took 8.06 seconds, preserved every patch byte for byte and removed all nine remaining workspaces.
 
-We replayed the same edits twice with a local build that queues writes to the batch journal. Both replays completed **100/100 tasks** with identical patch digests, zero lock errors and zero leftover workspaces. These replays reused the generated files without calling the models again.
+**With the v0.3.3 fix**, we replayed the generated files and usage records twice without calling the models again. Each replay completed **100/100 tasks** and verified every patch. Export and cleanup took 50.76 seconds and 68.87 seconds respectively.
 
 <details>
 <summary><strong>Session timings, test quality and measurement method</strong></summary>
@@ -203,7 +210,7 @@ Both runs used v0.3.0. Host load and available memory can change the adaptive co
 python3 scripts/benchmark.py --tasks 100 --jobs 8 --payload-mib 128
 ```
 
-### Release checks
+### Release checks for the v0.3.2 benchmark
 
 The [v0.3.2 release workflow](https://github.com/harsha-iiiv/cow-agent/actions/runs/52363652124) passed on both platforms. The dependency audit reported zero known vulnerabilities in the resolved packages at build time.
 

@@ -6,12 +6,15 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
-from cow_agent.history import SCHEMA
+from cow_agent.history import Journal, SCHEMA
 
 
 BIN = os.environ.get("COW_AGENT_TEST_BIN")
@@ -44,6 +47,29 @@ class RecoveryTests(unittest.TestCase):
         self.cli("--output", self.output, *args, expected=expected)
         batch, = self.output.glob("batch-*")
         return batch
+
+    def test_simultaneous_completions_queue_before_sqlite_timeout(self):
+        count = 8
+        batch = self.launch("--min-free-mib", str(1 << 40), "-n", str(count), "--", "true", expected=75)
+        journal = Journal(batch)
+        ready = threading.Barrier(count, timeout=10)
+        connect = sqlite3.connect
+
+        def no_wait(*args, **kwargs):
+            # Compress the busy timeout to reproduce a burst of slow commits.
+            kwargs["timeout"] = 0
+            return connect(*args, **kwargs)
+
+        def finish(number):
+            ready.wait()
+            with journal.connect(write=True) as db:
+                journal.event(db, "completed", number)
+                time.sleep(0.01)
+
+        with patch("cow_agent.history.sqlite3.connect", no_wait), ThreadPoolExecutor(count) as pool:
+            list(pool.map(finish, range(1, count + 1)))
+        completed = [row["number"] for row in journal.events() if row["event"] == "completed"]
+        self.assertCountEqual(completed, range(1, count + 1))
 
     def test_disk_pause_respects_saved_limits_and_explicit_override(self):
         command = ["sh", "-c", 'echo "$AGENT_INDEX" > file']

@@ -5,8 +5,9 @@ import json
 import os
 import sqlite3
 import stat
+import threading
 import time
-from contextlib import contextmanager
+from contextlib import closing, contextmanager, nullcontext
 from pathlib import Path
 
 
@@ -89,6 +90,7 @@ class Journal:
     def __init__(self, folder):
         self.folder = folder
         self.path = folder / "jobs.db"
+        self._writer = threading.Lock()
 
     @contextmanager
     def connect(self, *, create=False, write=False):
@@ -96,20 +98,20 @@ class Journal:
             raise ValueError("Refusing linked batch state")
         if create:
             self.path.touch(mode=0o600, exist_ok=False)
-        mode = "rw" if write or create else "ro"
-        db = sqlite3.connect(f"{self.path.as_uri()}?mode={mode}", uri=True, timeout=15)
-        db.row_factory = sqlite3.Row
-        try:
-            with db:
-                db.execute("PRAGMA trusted_schema=OFF")
-                if create:
-                    db.executescript(SCHEMA)
-                elif db.execute("PRAGMA user_version").fetchone()[0] != 1:
-                    raise ValueError("Unsupported batch database version")
-                db.execute("BEGIN IMMEDIATE" if write or create else "BEGIN")
-                yield db
-        finally:
-            db.close()
+        writing = write or create
+        mode = "rw" if writing else "ro"
+        uri = f"{self.path.as_uri()}?mode={mode}"
+        # Queue sibling writers before SQLite starts its cross-process busy timeout.
+        guard = self._writer if writing else nullcontext()
+        with guard, closing(sqlite3.connect(uri, uri=True, timeout=15)) as db, db:
+            db.row_factory = sqlite3.Row
+            db.execute("PRAGMA trusted_schema=OFF")
+            if create:
+                db.executescript(SCHEMA)
+            elif db.execute("PRAGMA user_version").fetchone()[0] != 1:
+                raise ValueError("Unsupported batch database version")
+            db.execute("BEGIN IMMEDIATE" if writing else "BEGIN")
+            yield db
 
     @staticmethod
     def event(db, event, number=None, **details):
