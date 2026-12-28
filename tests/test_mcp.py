@@ -45,7 +45,7 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
             cwd=self.repo, check=True,
         )
         executable = os.environ.get("COW_AGENT_TEST_BIN")
-        launcher = [] if executable else [str(Path(__file__).resolve().with_name("cow-agent"))]
+        launcher = [] if executable else [str((Path(__file__).resolve().parents[1] / "cow-agent"))]
         self.server = StdioServerParameters(
             command=executable or sys.executable,
             args=[*launcher, "mcp", "--repo", str(self.repo), "--output", str(self.output)],

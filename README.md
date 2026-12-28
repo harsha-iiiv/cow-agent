@@ -12,7 +12,7 @@ uv tool install ./dist/cow_agent-0.3.0-py3-none-any.whl
 cow-agent --version
 ```
 
-For signed packages, SBOM verification and Homebrew, follow the [private release guide](docs/release.md).
+For signed packages, SBOM verification and Homebrew, follow the [release guide](docs/release.md).
 
 ## Try a batch
 
@@ -126,7 +126,11 @@ This is an independent tool. For interactive workspace management and branch ext
 ## Development
 
 ```sh
-python3 test_cow_agent.py -v
-uv run --no-project --python 3.12 --with mcp==2.4.1 python test_mcp.py -v
+python3 -m unittest discover -v
+uv run --no-project --python 3.12 --with mcp==2.4.1 python -m unittest tests.test_mcp -v
 uv build
 ```
+
+## License
+
+[MIT](LICENSE)

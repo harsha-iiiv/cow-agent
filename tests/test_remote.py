@@ -14,7 +14,7 @@ from pathlib import Path
 from cow_agent import history, remote
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 TASK = ["sh", "-c", 'echo "$AGENT_INDEX/$AGENT_COUNT" > result']
 
 

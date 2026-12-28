@@ -1,4 +1,4 @@
-"""Exercise the private release format with a disposable signer and synthetic wheel."""
+"""Exercise the signed release format with a disposable signer and synthetic wheel."""
 
 import json
 from pathlib import Path

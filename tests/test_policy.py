@@ -114,7 +114,7 @@ class PolicyTests(unittest.TestCase):
         ]
         self.configure([command], env=["ALLOWED"], cpu_seconds=30, memory_mb=256)
         output = self.root / "output"
-        launcher = Path(__file__).resolve().with_name("cow-agent")
+        launcher = (Path(__file__).resolve().parents[1] / "cow-agent")
 
         def run(*args):
             return subprocess.run(

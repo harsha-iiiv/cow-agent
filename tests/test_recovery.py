@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 BIN = os.environ.get("COW_AGENT_TEST_BIN")
-CLI = [BIN] if BIN else [sys.executable, Path(__file__).resolve().with_name("cow-agent")]
+CLI = [BIN] if BIN else [sys.executable, (Path(__file__).resolve().parents[1] / "cow-agent")]
 
 
 class RecoveryTests(unittest.TestCase):

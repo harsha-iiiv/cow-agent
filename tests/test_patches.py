@@ -13,7 +13,7 @@ from cow_agent.storage import clone
 from cow_agent.workspace import git, prepare
 
 
-LAUNCHER = [sys.executable, Path(__file__).resolve().with_name("cow-agent")]
+LAUNCHER = [sys.executable, (Path(__file__).resolve().parents[1] / "cow-agent")]
 if "COW_AGENT_TEST_BIN" in os.environ:
     LAUNCHER = [os.environ["COW_AGENT_TEST_BIN"]]
 

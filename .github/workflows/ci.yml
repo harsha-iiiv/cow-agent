@@ -9,7 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Publish a signed private release from main (vX.Y.Z). Leave empty for tests."
+        description: "Publish a signed release from main (vX.Y.Z). Leave empty for tests."
+        required: false
+        type: string
+      confirm_public_release:
+        description: "For a public release, type publish OWNER/REPO vX.Y.Z with the exact repository and tag."
         required: false
         type: string
 
@@ -130,11 +134,24 @@ jobs:
         with:
           name: release-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
-      - name: Require a private repository and unused version
+      - name: Check publication audience and unused version
+        id: audience
         env:
           GH_TOKEN: ${{ github.token }}
+          CONFIRM_PUBLIC_RELEASE: ${{ inputs.confirm_public_release }}
         run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          case "$visibility" in
+            private) test -z "$CONFIRM_PUBLIC_RELEASE" ;;
+            public)
+              if [[ "$CONFIRM_PUBLIC_RELEASE" != "publish $GITHUB_REPOSITORY $TAG" ]]; then
+                echo "::error::Public releases require explicit confirmation for this repository and tag."
+                exit 1
+              fi
+              ;;
+            *) exit 1 ;;
+          esac
+          echo "visibility=$visibility" >> "$GITHUB_OUTPUT"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           matches=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq '.[].ref')
           test -z "$matches"
@@ -153,8 +170,12 @@ jobs:
       - name: Verify downloaded draft before publishing
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_VISIBILITY: ${{ steps.audience.outputs.visibility }}
         run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = "$EXPECTED_VISIBILITY"
           gh release create "$TAG" --target "$GITHUB_SHA" --title "cow-agent $TAG" --generate-notes --draft dist/*
           gh release download "$TAG" --dir "$RUNNER_TEMP/download"
           python3 scripts/release.py verify "$RUNNER_TEMP/download" --tag "$TAG" --commit "$GITHUB_SHA" --public-key docs/release_ed25519.pub
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = "$EXPECTED_VISIBILITY"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           gh release edit "$TAG" --draft=false --latest

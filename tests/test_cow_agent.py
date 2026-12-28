@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 
-LAUNCHER = Path(__file__).resolve().with_name("cow-agent")
+LAUNCHER = (Path(__file__).resolve().parents[1] / "cow-agent")
 
 
 @unittest.skipUnless(sys.platform in ("darwin", "linux"), "requires APFS or Linux reflinks")

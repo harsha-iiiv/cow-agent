@@ -37,4 +37,4 @@ A fresh APFS clone can report zero private bytes while retaining the source's lo
 
 ## Testing a volume
 
-Run `python3 -B test_storage.py -v` from the checkout. Set `TMPDIR` to a writable directory on the filesystem under test. The native clone tests probe that volume and skip when it lacks clone support. The Linux descriptor and rollback tests also run on macOS with a simulated ioctl.
+Run `python3 -B -m unittest tests.test_storage -v` from the checkout. Set `TMPDIR` to a writable directory on the filesystem under test. The native clone tests probe that volume and skip when it lacks clone support. The Linux descriptor and rollback tests also run on macOS with a simulated ioctl.
