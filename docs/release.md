@@ -43,7 +43,7 @@ After GitHub publishes the public release, the PyPI job downloads the verified w
 Use a trusted checkout and a separately trusted public key. Check the expected commit against your reviewed merge. Download into a fresh, empty directory.
 
 ```sh
-tag=v0.3.2
+tag=v0.3.3
 git fetch origin "refs/tags/$tag:refs/tags/$tag"
 commit=$(git rev-parse "$tag^{commit}")
 gh release download "$tag" -R harsha-iiiv/cow-agent --dir "dist/$tag"

@@ -4,7 +4,7 @@ Run parallel coding agents in separate copy-on-write workspaces. Each task start
 
 After each task, cow-agent saves a Git patch, replays it against the starting commit and verifies the resulting tree before removing the workspace. A local SQLite journal supports retries and interrupted batch recovery.
 
-**[Version 0.3.2](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.2)** handles read-only dependency directories during cleanup, checks recorded patch digests during recovery and restore, and lets garbage collection continue past incomplete journals.
+**[Version 0.3.3](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.3)** queues writes to the SQLite journal when many workers finish together. In two replays of the 100-agent workload, all 100 tasks completed with matching patch digests and zero lock errors each time.
 
 ## Install
 
@@ -51,13 +51,13 @@ cow-agent mcp --repo /absolute/path/to/repo
 
 ## Measured APFS storage
 
-In a v0.3.0 run, four concurrent Codex workspaces added **2.37 MiB** after edits and tests. Replaying the same edits in four Git worktrees added **5.02 MiB** with uv clone and **115.21 MiB** with pip. Each setup used 29 installed Python distributions on a dedicated APFS volume. The agents changed small test files and left dependencies intact. Rebuilding dependencies can increase disk use.
+In a v0.3.2 run, 100 coding agents wrote 100 Python tests. Their workspaces added **53.63 MiB** before cleanup. Replaying those edits in 100 Git worktrees added **156.12 MiB** with uv clone and **2,906.21 MiB** with pip. Each setup used 29 installed Python distributions on a dedicated APFS volume. The agents changed small test files and left dependencies intact. Rebuilding dependencies can increase disk use.
 
-![Four concurrent Codex sessions with 23.24 seconds of overlap](https://raw.githubusercontent.com/harsha-iiiv/cow-agent/e90a05d4250d7fd292680c12c6ddfe419e41d336/docs/assets/agent-timeline.png)
+![All 100 coding sessions overlapped for 4.68 seconds, including client queue time](https://raw.githubusercontent.com/harsha-iiiv/cow-agent/928d9c1466fd54527f6107b2cfe6751ceeee5074/docs/assets/100-agent-timeline.png)
 
-In a separate test, 100 simultaneous shell workspaces shared a 128 MiB dependency file. The 100 copies exposed 12.5 GiB of logical data and added 1.11 MiB to the volume while active. All 100 patches passed validation.
+Nine workers in that run hit SQLite lock errors. The recovery command preserved all 100 patches, and all tests passed. That failure led to the journal fix in v0.3.3.
 
-[Full results and methodology](https://github.com/harsha-iiiv/cow-agent#benchmarks) · [Raw measurements](https://github.com/harsha-iiiv/cow-agent/tree/e90a05d4250d7fd292680c12c6ddfe419e41d336/docs/benchmarks) · [Usage guides](https://github.com/harsha-iiiv/cow-agent/tree/main/docs)
+[Full results and methodology](https://github.com/harsha-iiiv/cow-agent#benchmarks) · [Raw measurements](https://github.com/harsha-iiiv/cow-agent/blob/928d9c1466fd54527f6107b2cfe6751ceeee5074/docs/benchmarks/agents-100-v0.3.2.json) · [Usage guides](https://github.com/harsha-iiiv/cow-agent/tree/main/docs)
 
 ## License
 
