@@ -190,22 +190,30 @@ def execute(work, command, number, count):
         return proc.returncode
 
 
+def version():
+    try:
+        return importlib.metadata.version("cow-agent")
+    except importlib.metadata.PackageNotFoundError:
+        return "source checkout"
+
+
+def output_argument(parser):
+    parser.add_argument("--output", type=Path, default=Path.home() / ".local/state/cow-agent",
+                        help="parent of batch directories on the repository's APFS volume")
+
+
 def parse_args():
     parser = argparse.ArgumentParser(
         prog="cow-agent",
         description="Run a command in APFS clones of HEAD plus local dependency/build caches. "
                     "AGENT_INDEX starts at 1. Patches go to ~/.local/state/cow-agent/.",
-        epilog="Example: cow-agent -n 100 -j 8 -- sh -c 'echo $AGENT_INDEX > result.txt'",
+        epilog="Example: cow-agent -n 100 -j 8 -- sh -c 'echo $AGENT_INDEX > result.txt'. "
+               "Use 'cow-agent mcp --help' to configure the optional stdio server.",
     )
-    try:
-        version = importlib.metadata.version("cow-agent")
-    except importlib.metadata.PackageNotFoundError:
-        version = "source checkout"
-    parser.add_argument("--version", action="version", version=f"%(prog)s {version}")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version()}")
     parser.add_argument("-n", "--count", type=int, default=1, help="total agents (default 1)")
     parser.add_argument("-j", "--jobs", type=int, default=8, help="concurrent agents (default 8)")
-    parser.add_argument("--output", type=Path, default=Path.home() / ".local/state/cow-agent",
-                        help="parent of batch directories on the repository's APFS volume")
+    output_argument(parser)
     parser.add_argument("--install", action="store_true", help="prepare pnpm/uv lockfiles once per batch")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="-- command [arguments...]")
     args = parser.parse_args()
@@ -248,17 +256,22 @@ def run_agent(number, args, source, seed, base, envs):
     return result
 
 
-def run_batch(args):
-    for key in git(".", "rev-parse", "--local-env-vars").decode().splitlines():
+def repository(path, output):
+    for key in git(path, "rev-parse", "--local-env-vars").decode().splitlines():
         os.environ.pop(key, None)
-    source = git_path(".", "--show-toplevel")
-    base = git(source, "rev-parse", "--verify", "HEAD").decode().strip()
-    state = args.output.expanduser().resolve()
+    source = git_path(path, "--show-toplevel")
+    state = output.expanduser().resolve()
     if state.is_relative_to(source):
         raise ValueError("Choose --output outside the source repository")
     state.mkdir(mode=0o700, parents=True, exist_ok=True)
     if state.stat().st_dev != source.stat().st_dev:
         raise ValueError("Choose --output on the same APFS volume as the repository")
+    return source, state
+
+
+def run_batch(args):
+    source, state = repository(".", args.output)
+    base = git(source, "rev-parse", "--verify", "HEAD").decode().strip()
     batch = Path(tempfile.mkdtemp(prefix="batch-", dir=state))
     (batch / "base").write_text(base + "\n")
     print(f"Base {base}\nPatches {batch}", file=sys.stderr, flush=True)
@@ -282,9 +295,32 @@ def run_batch(args):
             shutil.rmtree(seed)
 
 
+def serve_mcp():
+    parser = argparse.ArgumentParser(prog="cow-agent mcp", description="Serve cow-agent tools over stdio.")
+    parser.add_argument("--repo", type=Path, default=Path.cwd(), help="Git repository (default: current)")
+    output_argument(parser)
+    args = parser.parse_args(sys.argv[2:])
+    if sys.platform != "darwin" or sys.version_info < (3, 11):
+        parser.error("MCP requires macOS and Python 3.11 or later")
+    try:
+        from cow_agent.server import serve
+    except ModuleNotFoundError as error:
+        if error.name != "mcp":
+            raise
+        parser.error("Install cow-agent with the [mcp] extra. See the MCP section in the README.")
+    serve(*repository(args.repo.expanduser(), args.output))
+    return 0
+
+
 def main():
     try:
+        if sys.argv[1:2] == ["mcp"]:
+            return serve_mcp()
         return run_batch(parse_args())
     except (OSError, subprocess.CalledProcessError, ValueError) as error:
         print(f"cow-agent: {error}", file=sys.stderr)
         return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
