@@ -4,15 +4,16 @@ build-backend = "uv_build"
 
 [project]
 name = "cow-agent"
-version = "0.2.0"
-description = "Run parallel commands in APFS clones and collect verified Git patches"
+version = "0.3.0"
+description = "Run recoverable parallel jobs in copy-on-write clones and collect verified Git patches"
 readme = "README.md"
 requires-python = ">=3.9"
-keywords = ["apfs", "git", "agents", "copy-on-write", "macos"]
+keywords = ["apfs", "git", "agents", "copy-on-write", "macos", "linux", "reflink"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Software Development :: Version Control :: Git",
 ]
@@ -29,4 +30,4 @@ Releases = "https://github.com/harsha-iiiv/cow-agent/releases"
 
 [tool.uv.build-backend]
 module-root = ""
-source-include = ["test_cow_agent.py", "test_mcp.py", "cow-agent"]
+source-include = ["test_*.py", "cow-agent", "docs/**", "scripts/*.py", "Formula/*.rb"]

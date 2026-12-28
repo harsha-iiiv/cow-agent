@@ -8,7 +8,7 @@ from pathlib import Path
 LAUNCHER = Path(__file__).resolve().with_name("cow-agent")
 
 
-@unittest.skipUnless(sys.platform == "darwin", "requires APFS")
+@unittest.skipUnless(sys.platform in ("darwin", "linux"), "requires APFS or Linux reflinks")
 class WorkspaceTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

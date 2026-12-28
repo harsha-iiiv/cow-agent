@@ -1,0 +1,160 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Publish a signed private release from main (vX.Y.Z). Leave empty for tests."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Cover both OSes on changes under review and manual release builds.
+        os: ${{ fromJSON((github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && '["ubuntu-24.04","macos-15"]' || '["ubuntu-24.04"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.9.10"
+          checksum: ${{ runner.os == 'Linux' && '440c4215b171e64061d65d16a23753dd25c29a7f7b1b0446c9e9aed0fa372f27' || 'af171d5a4eb1c502819de32740aa811ff71851b1f5ec2d8bd0dda302ed9554c2' }}
+          enable-cache: false
+      - name: Scan Git history for secrets
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/leaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/leaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/leaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+      - name: Build and install the wheel with MCP
+        run: |
+          uv build --no-create-gitignore
+          uv venv --python 3.12 "$RUNNER_TEMP/package"
+          wheel=(dist/*.whl)
+          uv pip install --python "$RUNNER_TEMP/package/bin/python" "${wheel[0]}[mcp]"
+          echo "$RUNNER_TEMP/package/bin" >> "$GITHUB_PATH"
+      - name: Create an isolated Linux reflink filesystem
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v mkfs.btrfs >/dev/null || ! command -v bwrap >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y btrfs-progs bubblewrap
+          fi
+          truncate -s 16G "$RUNNER_TEMP/test.img"
+          mkfs.btrfs -q "$RUNNER_TEMP/test.img"
+          mkdir "$RUNNER_TEMP/reflink"
+          sudo mount -o loop,nodev,nosuid "$RUNNER_TEMP/test.img" "$RUNNER_TEMP/reflink"
+          sudo chown "$USER" "$RUNNER_TEMP/reflink"
+          echo "TMPDIR=$RUNNER_TEMP/reflink" >> "$GITHUB_ENV"
+      - name: Run tests and benchmark installed CLI
+        env:
+          COW_AGENT_TEST_BIN: ${{ runner.temp }}/package/bin/cow-agent
+        run: |
+          python -m unittest discover -v
+          python scripts/benchmark.py --tasks 8 --jobs 2 --payload-mib 8
+      - name: Unmount test filesystem
+        if: always() && runner.os == 'Linux'
+        run: |
+          if mountpoint -q "$RUNNER_TEMP/reflink"; then
+            sudo umount "$RUNNER_TEMP/reflink"
+          fi
+      - name: Audit resolved dependencies and build the release bundle
+        if: runner.os == 'Linux'
+        env:
+          TMPDIR: ${{ runner.temp }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          uv pip list --python "$RUNNER_TEMP/package/bin/python" --exclude cow-agent --format freeze > "$RUNNER_TEMP/requirements.txt"
+          uvx --python 3.12 pip-audit@2.10.1 --strict --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt"
+          uvx --python 3.12 --from cyclonedx-bom==9.0.2 cyclonedx-py environment --validate --short-PURLs --output-reproducible --pyproject pyproject.toml -o dist/sbom.cdx.json "$RUNNER_TEMP/package/bin/python"
+          version=$(python -c 'from importlib.metadata import version; print(version("cow-agent"))')
+          tag="${RELEASE_TAG:-v$version}"
+          python scripts/release.py prepare dist --tag "$tag" --commit "$GITHUB_SHA"
+          ruby -c dist/cow-agent.rb
+          cd dist
+          sha256sum -c SHA256SUMS
+      - name: Stage tested artifacts for the release job
+        if: runner.os == 'Linux' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  gate:
+    name: CI gate
+    needs: test
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.test.result }}" = success
+
+  release:
+    needs: gate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag != ''
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: cow-agent-release
+    env:
+      TAG: ${{ inputs.release_tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist
+      - name: Require a private repository and unused version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          matches=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          test -z "$matches"
+      - name: Sign and verify manifest
+        env:
+          PRIVATE_KEY: ${{ secrets.COW_RELEASE_SIGNING_KEY }}
+          PUBLIC_KEY: ${{ vars.COW_RELEASE_PUBLIC_KEY }}
+        run: |
+          : "${PRIVATE_KEY:?Missing release signing key}"
+          test "$PUBLIC_KEY" = "$(cat docs/release_ed25519.pub)"
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/key"' EXIT
+          printf '%s\n' "$PRIVATE_KEY" > "$RUNNER_TEMP/key"
+          unset PRIVATE_KEY
+          python3 scripts/release.py sign dist --tag "$TAG" --commit "$GITHUB_SHA" --private-key "$RUNNER_TEMP/key" --public-key docs/release_ed25519.pub
+      - name: Verify downloaded draft before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "cow-agent $TAG" --generate-notes --draft dist/*
+          gh release download "$TAG" --dir "$RUNNER_TEMP/download"
+          python3 scripts/release.py verify "$RUNNER_TEMP/download" --tag "$TAG" --commit "$GITHUB_SHA" --public-key docs/release_ed25519.pub
+          gh release edit "$TAG" --draft=false --latest
