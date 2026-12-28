@@ -7,12 +7,19 @@
   <a href="#mcp-server">MCP</a> &nbsp; · &nbsp;
   <a href="docs/dashboard.md">Dashboard</a> &nbsp; · &nbsp;
   <a href="https://pypi.org/project/cow-agent-cli/">PyPI</a> &nbsp; · &nbsp;
+  <a href="https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.2">v0.3.2</a> &nbsp; · &nbsp;
   <a href="LICENSE">MIT</a>
 </p>
 
 Run parallel coding agents from one Git commit. Each gets a private workspace with your prepared dependencies. **cow-agent saves one patch per task**, replays it against the starting commit, and checks that the resulting Git tree matches the agent's final files before cleaning up.
 
 > **Four concurrent Codex workspaces added 2.37 MiB** to an APFS volume on a MacBook. Replaying the same edits in four Git worktrees used 5.02 MiB with uv clone and 115.21 MiB with pip. [See the measurements](#benchmarks).
+
+## What’s new in v0.3.2
+
+- **Cleanup** now handles read-only dependency directories during retries and teardown while preserving source permissions.
+- **Patch verification** checks the recorded SHA-256 digest during recovery, restore, conflict checks and remote transfers. New snapshots also record a digest. Older snapshots still use Git tree verification.
+- **Recovery** verifies archived patches after an interrupted retry. Garbage collection reports incomplete journals and continues checking other batches.
 
 ## Install
 
@@ -22,6 +29,8 @@ Install [cow-agent-cli from PyPI](https://pypi.org/project/cow-agent-cli/) with 
 uv tool install cow-agent-cli
 cow-agent --version
 ```
+
+Already installed with uv? Run `uv tool upgrade cow-agent-cli`. For pip installations, run `python -m pip install --upgrade cow-agent-cli` in your virtual environment.
 
 | Requirement | Supported setup |
 | --- | --- |
@@ -44,7 +53,7 @@ From a checkout of this repository, build and install locally.
 uv tool install .
 ```
 
-The [signed v0.3.0 GitHub release](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.0) includes a [wheel](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0-py3-none-any.whl), [source archive](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0.tar.gz), Homebrew formula, software bill of materials, provenance and signed checksums. [Verification](docs/release.md#download-and-verify) · [Homebrew instructions](docs/release.md#install)
+The [signed v0.3.2 GitHub release](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.2) includes a [wheel](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.2/cow_agent_cli-0.3.2-py3-none-any.whl), [source archive](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.2/cow_agent_cli-0.3.2.tar.gz), Homebrew formula, software bill of materials, provenance and signed checksums. [Verification](docs/release.md#download-and-verify) · [Homebrew instructions](docs/release.md#install)
 
 </details>
 

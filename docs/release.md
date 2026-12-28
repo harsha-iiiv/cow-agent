@@ -36,7 +36,7 @@ The signed manifest covers the wheel, source archive, version-specific Homebrew 
 Use a trusted checkout and a separately trusted public key. Check the expected commit against your reviewed merge. Download into a fresh, empty directory.
 
 ```sh
-tag=v0.3.0
+tag=v0.3.2
 git fetch origin "refs/tags/$tag:refs/tags/$tag"
 commit=$(git rev-parse "$tag^{commit}")
 gh release download "$tag" -R harsha-iiiv/cow-agent --dir "dist/$tag"
