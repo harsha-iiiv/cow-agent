@@ -13,7 +13,7 @@
 
 Run parallel coding agents from one Git commit. Each gets a private workspace with your prepared dependencies. **cow-agent saves one patch per task**, replays it against the starting commit, and checks that the resulting Git tree matches the agent's final files before cleaning up.
 
-> **Four concurrent Codex workspaces added 2.37 MiB** to an APFS volume on a MacBook. Replaying the same edits in four Git worktrees used 5.02 MiB with uv clone and 115.21 MiB with pip. [See the measurements](#benchmarks).
+> **100 coding agents added 53.63 MiB** of workspace data on a MacBook. Replaying their edits in 100 Git worktrees added 156.12 MiB with uv clone and 2,906.21 MiB with pip. [See the benchmark and recovery results](#benchmarks).
 
 ## What’s new in v0.3.2
 
@@ -92,6 +92,42 @@ Open `cow-agent dashboard` in another terminal to follow progress. The [usage gu
 
 ## Benchmarks
 
+### 100 coding agents on APFS
+
+On an 18 GiB Apple silicon MacBook, 100 agents each wrote a Python regression test for cow-agent’s usage parser. All 100 workspaces were ready in **4.81 seconds**. The agents produced **100 patches** that applied together, and all 100 tests passed.
+
+![Active coding sessions over 72.68 seconds. All 100 overlapped for 4.68 seconds. Seventy finished within 20 seconds and 30 were still active at 60 seconds.](docs/assets/100-agent-timeline.png)
+
+| Setup | Disk growth after edits | Saved with cow-agent | Reduction |
+| :--- | ---: | ---: | ---: |
+| Git worktrees + pip | 2,906.21 MiB | 2,852.58 MiB | 98.15% |
+| Git worktrees + uv `clone` | 156.12 MiB | 102.48 MiB | 65.65% |
+| **cow-agent v0.3.2** | **53.63 MiB** | — | — |
+
+**Recovery mattered in this run.** When the workers finished together, nine hit SQLite lock errors while recording their results. The batch exited with code 1. Running `cow-agent recover` took 8.06 seconds, preserved every patch byte for byte and removed all nine remaining workspaces.
+
+We replayed the same edits twice with a local build that queues writes to the batch journal. Both replays completed **100/100 tasks** with identical patch digests, zero lock errors and zero leftover workspaces. These replays reused the generated files without calling the models again.
+
+<details>
+<summary><strong>Session timings, test quality and measurement method</strong></summary>
+
+| Model | Sessions | Median | 95th percentile |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Sol | 40 | 8.15 s | 67.97 s |
+| GPT-6.3 Astra | 40 | 10.48 s | 69.84 s |
+| Gemini Helium | 20 | 10.12 s | 14.94 s |
+| **All agents** | **100** | **9.95 s** | **68.88 s** |
+
+The controller ran 80 ephemeral threads in one Codex app server and 20 Gemini CLI sessions, each in its own workspace. Timings cover Codex turns and Gemini client lifetimes, including queue time. Their session intervals overlapped for 4.68 seconds. The full batch took 123.96 seconds including synchronization, measurement and teardown. Recovery ran separately.
+
+Each agent received one of 100 inputs covering 20 parser cases. Changing the parser’s provider, input count and output count independently triggered all 300 expected assertion failures.
+
+We ran each setup once on a dedicated 5 GiB APFS volume at the [v0.3.2 commit](https://github.com/harsha-iiiv/cow-agent/tree/333e17c0b601f77551c9f7f01b1c7af064b8e5c3). Each baseline included the source checkout, a prepared Python environment and a warm uv cache. The Git comparisons installed the same 29 packages offline in each worktree and replayed the agents’ edits and usage records. Workers wrote small files and left dependencies intact.
+
+The table shows physical volume growth before teardown, including cow-agent’s seed and journal. Model logs, package downloads and the benchmark controller lived outside the volume. After recovery the volume held 1.31 MiB more than at the start. [Raw timings, disk readings and patch digests](docs/benchmarks/agents-100-v0.3.2.json)
+
+</details>
+
 ### Four coding agents on APFS
 
 Two GPT-6.2 Sol and two GPT-6.3 Astra sessions wrote regression tests for cow-agent itself. All four were active together for **23.24 seconds** within a **30.73-second** coding window. Their four patches applied together with **zero conflicts** and **five passing tests**.
@@ -169,12 +205,12 @@ python3 scripts/benchmark.py --tasks 100 --jobs 8 --payload-mib 128
 
 ### Release checks
 
-The [v0.3.0 release workflow](https://github.com/harsha-iiiv/cow-agent/actions/runs/52247952756) passed on both platforms. The dependency audit reported zero known vulnerabilities in the resolved packages at build time.
+The [v0.3.2 release workflow](https://github.com/harsha-iiiv/cow-agent/actions/runs/52363652124) passed on both platforms. The dependency audit reported zero known vulnerabilities in the resolved packages at build time.
 
 | Runner | Passed | Skipped | Failed |
 | --- | ---: | ---: | ---: |
-| macOS 15 · APFS | 62 | 0 | 0 |
-| Ubuntu 24.04 · Btrfs | 58 | 4 | 0 |
+| macOS 15 · APFS | 69 | 0 | 0 |
+| Ubuntu 24.04 · Btrfs | 65 | 4 | 0 |
 
 Linux skipped the APFS allocation test and three tests requiring user namespaces. A separate loopback SSH test used two worker aliases on one Mac, a short-lived certificate and four tasks. All four patches passed `git apply --check`.
 

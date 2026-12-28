@@ -1,0 +1,2386 @@
+{
+  "start_utc": "2026-12-28T19:10:09.533366+00:00",
+  "source": "cow-agent-cli",
+  "version": "0.3.2",
+  "commit": "333e17c0b601f77551c9f7f01b1c7af064b8e5c3",
+  "codex": "codex-cli 0.180.0",
+  "agy": "1.6.4",
+  "platform": "26.6.2",
+  "packages": [
+    "PyJWT==2.15.1",
+    "annotated-types==0.9.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "cffi==2.1.1",
+    "click==8.5.1",
+    "cow-agent-cli==0.3.2",
+    "cryptography==51.0.1",
+    "h11==0.16.0",
+    "httpcore2==2.18.4",
+    "httpx2==2.18.4",
+    "idna==3.22",
+    "jsonschema-specifications==2025.9.1",
+    "jsonschema==4.26.0",
+    "mcp-types==2.4.1",
+    "mcp==2.4.1",
+    "opentelemetry-api==1.46.2",
+    "pycparser==3.12",
+    "pydantic==2.14.4",
+    "pydantic_core==2.50.5",
+    "python-multipart==0.0.37",
+    "referencing==0.37.0",
+    "rpds-py==2026.12.2",
+    "sse-starlette==5.0.0",
+    "starlette==1.11.2",
+    "truststore==0.10.5",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "uvicorn==0.58.0"
+  ],
+  "workers": 100,
+  "runs": [
+    {
+      "model": "gpt-6.2-sol",
+      "session": "718afd90354a0328",
+      "dispatch": 0.00012,
+      "started": 0.02724,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31528,
+        "cached_input_tokens": 30001,
+        "output_tokens": 173
+      },
+      "end": 6.97049,
+      "status": "completed",
+      "number": 1,
+      "task": "Codex single turn",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "c0a5fba1dd43c2c8441b9501e3fc1847018da33b1d6066e92adc41a47084d030",
+      "duration_seconds": 6.94325
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "90d48ac7c8c553b4",
+      "dispatch": 0.00025,
+      "started": 0.00911,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31515,
+        "cached_input_tokens": 15665,
+        "output_tokens": 160
+      },
+      "end": 12.89146,
+      "status": "completed",
+      "number": 2,
+      "task": "Codex single turn",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "ed52fcd0c9d6fa42be0e63376c6ca14f35eed3d482a2a14b4090112dc76c3ed0",
+      "duration_seconds": 12.88235
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.00032,
+      "dispatch": 0.00032,
+      "end": 10.07745,
+      "usage": {
+        "input_tokens": 4613,
+        "cached_input_tokens": 53184,
+        "output_tokens": 454
+      },
+      "session": "03487fbcd23b6f64",
+      "number": 3,
+      "task": "Codex single turn",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "d51f19e08c1e0700e7bb93f10474f65b426fb972a7629b019cd96f6f05fd94f5",
+      "duration_seconds": 10.07713
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "757e77b9b4707a0a",
+      "dispatch": 0.00176,
+      "started": 0.02729,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31514,
+        "cached_input_tokens": 15665,
+        "output_tokens": 159
+      },
+      "end": 7.9656,
+      "status": "completed",
+      "number": 4,
+      "task": "Codex single turn",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "569438092709c9cb46fd3b5fb5066c906761493ad736998908180450c3734c82",
+      "duration_seconds": 7.93831
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "94f8f50e935bdd05",
+      "dispatch": 0.00206,
+      "started": 0.01015,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31530,
+        "cached_input_tokens": 30001,
+        "output_tokens": 175
+      },
+      "end": 6.85024,
+      "status": "completed",
+      "number": 5,
+      "task": "Codex single turn",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "38c21760c2445a8644f401f7b5086c6c03ff6983e4f1cc6f43cfe7a01011b228",
+      "duration_seconds": 6.84009
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "51dee3f618c6d5b0",
+      "dispatch": 0.00237,
+      "started": 0.05294,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31573,
+        "cached_input_tokens": 25158,
+        "output_tokens": 176
+      },
+      "end": 7.1174,
+      "status": "completed",
+      "number": 6,
+      "task": "Codex sum of two turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "8cb3240e49496daed35dfdbda351e64cbc7edbe830d4124c01d746806cfbfe36",
+      "duration_seconds": 7.06446
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "a0a6f5a9d878c488",
+      "dispatch": 0.00259,
+      "started": 0.05282,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31581,
+        "cached_input_tokens": 19654,
+        "output_tokens": 184
+      },
+      "end": 8.97016,
+      "status": "completed",
+      "number": 7,
+      "task": "Codex sum of two turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "7d1f2d07fedd662019077160766c0ee1249e21874cb2865d95e751de222b593f",
+      "duration_seconds": 8.91734
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.00277,
+      "dispatch": 0.00277,
+      "end": 9.62818,
+      "usage": {
+        "input_tokens": 31621,
+        "cached_input_tokens": 26275,
+        "output_tokens": 493
+      },
+      "session": "cf49a28c508504c4",
+      "number": 8,
+      "task": "Codex sum of two turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "5df335eb14da7c9a7ffe5e1ffbe5f6e119f28c3c7f4c3fe4b52d6839ba90b347",
+      "duration_seconds": 9.62541
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "2236ebd0bf89770f",
+      "dispatch": 0.00707,
+      "started": 0.05842,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31581,
+        "cached_input_tokens": 19654,
+        "output_tokens": 184
+      },
+      "end": 9.2742,
+      "status": "completed",
+      "number": 9,
+      "task": "Codex sum of two turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "a814aa565933667bae9043d1e5423ab7787c47ad77aaa258df48503b609aaae6",
+      "duration_seconds": 9.21578
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "de040036d275623a",
+      "dispatch": 0.00942,
+      "started": 0.0648,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31594,
+        "cached_input_tokens": 25158,
+        "output_tokens": 197
+      },
+      "end": 7.31072,
+      "status": "completed",
+      "number": 10,
+      "task": "Codex sum of two turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "37d6f3b87aeac05c1af6aa67c692c21b802b0cc1c8fca135ef0a760624b87e37",
+      "duration_seconds": 7.24592
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "ee9f0fdce2a713ca",
+      "dispatch": 0.0106,
+      "started": 0.17233,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31589,
+        "cached_input_tokens": 25149,
+        "output_tokens": 210
+      },
+      "end": 7.86323,
+      "status": "completed",
+      "number": 11,
+      "task": "Codex cumulative summary",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "69757fe5120925d4f4387b28ddfd96e256b390b091b4f9fd81b6e90187f89fbf",
+      "duration_seconds": 7.6909
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "277ac68b9be50473",
+      "dispatch": 0.01132,
+      "started": 0.10706,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31556,
+        "cached_input_tokens": 15677,
+        "output_tokens": 177
+      },
+      "end": 8.539,
+      "status": "completed",
+      "number": 12,
+      "task": "Codex cumulative summary",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "1e929db54a0040699b2b149c4891f2818fdd510683b061ede4403d2a74653015",
+      "duration_seconds": 8.43194
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.01254,
+      "dispatch": 0.01254,
+      "end": 9.18597,
+      "usage": {
+        "input_tokens": 4706,
+        "cached_input_tokens": 53184,
+        "output_tokens": 499
+      },
+      "session": "0ffc7ee205eaa773",
+      "number": 13,
+      "task": "Codex cumulative summary",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "8501b89abde5ec7f50accdc63685b36052024188de3ee45935668d2913bd2750",
+      "duration_seconds": 9.17343
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "33ed3e3ffcc5ce66",
+      "dispatch": 0.02453,
+      "started": 0.13529,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31539,
+        "cached_input_tokens": 19645,
+        "output_tokens": 160
+      },
+      "end": 7.51589,
+      "status": "completed",
+      "number": 14,
+      "task": "Codex cumulative summary",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "6ffeda5c9dcbf18f656ef862c4561b515b06b53bc78bebd5d909f47e61647676",
+      "duration_seconds": 7.3806
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "8bcf2a95e85619f2",
+      "dispatch": 0.02888,
+      "started": 0.20911,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31547,
+        "cached_input_tokens": 25149,
+        "output_tokens": 168
+      },
+      "end": 7.11422,
+      "status": "completed",
+      "number": 15,
+      "task": "Codex cumulative summary",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "8f135ca49eba2af6eadb3e8ffe3b88867f3950216a8b58019bc103c7226018f7",
+      "duration_seconds": 6.90511
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "ce739ee4670ac65b",
+      "dispatch": 0.03053,
+      "started": 0.32353,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31583,
+        "cached_input_tokens": 30025,
+        "output_tokens": 180
+      },
+      "end": 6.79435,
+      "status": "completed",
+      "number": 16,
+      "task": "Codex summary overrides turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "ccf029c5b14b50cbdbd7b4e7a704bb890904e48368c696fb41ee79a4cfc23b42",
+      "duration_seconds": 6.47082
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "4f1f25c6bede0089",
+      "dispatch": 0.03268,
+      "started": 0.24808,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31589,
+        "cached_input_tokens": 19657,
+        "output_tokens": 186
+      },
+      "end": 8.55336,
+      "status": "completed",
+      "number": 17,
+      "task": "Codex summary overrides turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "6fc5ad6505d8c26e1db374cfa38d2ede5ce18c91d564cff0948eb05b437667ba",
+      "duration_seconds": 8.30528
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.03443,
+      "dispatch": 0.03443,
+      "end": 9.39945,
+      "usage": {
+        "input_tokens": 31657,
+        "cached_input_tokens": 26278,
+        "output_tokens": 513
+      },
+      "session": "32e5819f22928d76",
+      "number": 18,
+      "task": "Codex summary overrides turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "291094c49a5c058a5c82827bf74b86c326a4f9a0a5cf662e84bb781c8795b327",
+      "duration_seconds": 9.36502
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "2116513c01c9c922",
+      "dispatch": 0.0391,
+      "started": 0.30577,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31586,
+        "cached_input_tokens": 15689,
+        "output_tokens": 183
+      },
+      "end": 12.24275,
+      "status": "completed",
+      "number": 19,
+      "task": "Codex summary overrides turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "76d9c4f50d1953f23dc53c35542f714edb59ca61a182c2c9170949760b4fa06f",
+      "duration_seconds": 11.93698
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "1981b5bf8dea303c",
+      "dispatch": 0.04185,
+      "started": 0.29115,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31583,
+        "cached_input_tokens": 25161,
+        "output_tokens": 180
+      },
+      "end": 8.08158,
+      "status": "completed",
+      "number": 20,
+      "task": "Codex summary overrides turns",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "5ec6deb82787bbbdf432e43c9e05a3ecbfb31a79cc40d364cee5f7a52db3aa68",
+      "duration_seconds": 7.79043
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "8152212a4cb265b8",
+      "dispatch": 0.04292,
+      "started": 0.29166,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31511,
+        "cached_input_tokens": 29994,
+        "output_tokens": 170
+      },
+      "end": 9.29028,
+      "status": "completed",
+      "number": 21,
+      "task": "Gemini stats",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "fdeb26e566b3362e00d1352d4dc16cbdcfef247d91011cc0c9a33458142a0f75",
+      "duration_seconds": 8.99862
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "de5f348e026506b8",
+      "dispatch": 0.04317,
+      "started": 0.30463,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31501,
+        "cached_input_tokens": 15658,
+        "output_tokens": 160
+      },
+      "end": 9.60743,
+      "status": "completed",
+      "number": 22,
+      "task": "Gemini stats",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "a6e972c71e20c929cdb64a7cb9ddfc946de2c946b3750875eb715f1a97e64582",
+      "duration_seconds": 9.3028
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.0436,
+      "dispatch": 0.0436,
+      "end": 13.50294,
+      "usage": {
+        "input_tokens": 31511,
+        "cached_input_tokens": 26278,
+        "output_tokens": 442
+      },
+      "session": "66785ce98bbaf650",
+      "number": 23,
+      "task": "Gemini stats",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "ce0e3d58a6e49aa8e95b624b0afe3ae0825ced499a111472b925ffff3672f323",
+      "duration_seconds": 13.45934
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "390a505a7526146f",
+      "dispatch": 0.04942,
+      "started": 0.31298,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31501,
+        "cached_input_tokens": 15658,
+        "output_tokens": 160
+      },
+      "end": 9.64533,
+      "status": "completed",
+      "number": 24,
+      "task": "Gemini stats",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "61b86e5c48d82489be9e08c4d7e384e4625bc954822069bf12ed7294af108716",
+      "duration_seconds": 9.33235
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "0afcbb1840bfee57",
+      "dispatch": 0.05251,
+      "started": 0.43388,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31508,
+        "cached_input_tokens": 25130,
+        "output_tokens": 167
+      },
+      "end": 7.97765,
+      "status": "completed",
+      "number": 25,
+      "task": "Gemini stats",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "f5fb378a2ea84c1c0b3947febdf29772bd168f9534135fe70a278fbe2e638a41",
+      "duration_seconds": 7.54377
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "118ca46a55836e6c",
+      "dispatch": 0.05539,
+      "started": 0.41822,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31510,
+        "cached_input_tokens": 25135,
+        "output_tokens": 159
+      },
+      "end": 6.8611,
+      "status": "completed",
+      "number": 26,
+      "task": "Gemini usage metadata",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "0d53f235324f8c26552e30124f251b1245f80bdcf17be71b818e5811325d8057",
+      "duration_seconds": 6.44288
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "5ea81590f778706f",
+      "dispatch": 0.06092,
+      "started": 0.43802,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31507,
+        "cached_input_tokens": 19631,
+        "output_tokens": 156
+      },
+      "end": 9.2625,
+      "status": "completed",
+      "number": 27,
+      "task": "Gemini usage metadata",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "84cdf8c7e99b4045ffea7fba5ab1bde37539fb1e321c765507846ddfe9921794",
+      "duration_seconds": 8.82448
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.06209,
+      "dispatch": 0.06209,
+      "end": 15.07455,
+      "usage": {
+        "input_tokens": 4583,
+        "cached_input_tokens": 53184,
+        "output_tokens": 428
+      },
+      "session": "96c525f4bdb9dd62",
+      "number": 28,
+      "task": "Gemini usage metadata",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "f950d2503b256a6d79496c434e51c00ef90018cffd38f1d9b800a8637ddabdaa",
+      "duration_seconds": 15.01246
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "a8b45a27342d4581",
+      "dispatch": 0.0674,
+      "started": 0.73494,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31507,
+        "cached_input_tokens": 15663,
+        "output_tokens": 156
+      },
+      "end": 18.21653,
+      "status": "completed",
+      "number": 29,
+      "task": "Gemini usage metadata",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "76ea7b2b0d781698bafa7c1bfb0a4a36ff513e72f02804022f49b5ec19c18105",
+      "duration_seconds": 17.48159
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "3afb59b50f4c4d8d",
+      "dispatch": 0.06896,
+      "started": 0.53104,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31505,
+        "cached_input_tokens": 25135,
+        "output_tokens": 154
+      },
+      "end": 7.7307,
+      "status": "completed",
+      "number": 30,
+      "task": "Gemini usage metadata",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "53cc3044d826912bdf4a737e5d81d7e21df6d6864e14fe2ad536cda2d1011a42",
+      "duration_seconds": 7.19966
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "20664163c2d90d4a",
+      "dispatch": 0.06913,
+      "started": 0.66156,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31511,
+        "cached_input_tokens": 25137,
+        "output_tokens": 156
+      },
+      "end": 8.0699,
+      "status": "completed",
+      "number": 31,
+      "task": "Gemini model token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "3e2c4774a9ea210cf2fb9a6ac6a111f1a0006f1c24568fdfbc344972f41be6e7",
+      "duration_seconds": 7.40834
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "fdfcbb5501401915",
+      "dispatch": 0.06953,
+      "started": 0.63932,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31517,
+        "cached_input_tokens": 15665,
+        "output_tokens": 162
+      },
+      "end": 9.84716,
+      "status": "completed",
+      "number": 32,
+      "task": "Gemini model token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "0962669eb183a88cddd19b6ae1600905f21130b26ff3ebecf9b36d17a4416a7e",
+      "duration_seconds": 9.20784
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.07033,
+      "dispatch": 0.07033,
+      "end": 14.13393,
+      "usage": {
+        "input_tokens": 31498,
+        "cached_input_tokens": 26275,
+        "output_tokens": 423
+      },
+      "session": "ac56b5b8e06a20f9",
+      "number": 33,
+      "task": "Gemini model token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "2470811e1774f46543eea394aa28e4580d7592a84e44a35d42f529d5bfc3ad7c",
+      "duration_seconds": 14.0636
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "294bcb0356fe4298",
+      "dispatch": 0.07587,
+      "started": 0.82972,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31501,
+        "cached_input_tokens": 19633,
+        "output_tokens": 146
+      },
+      "end": 9.68783,
+      "status": "completed",
+      "number": 34,
+      "task": "Gemini model token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "9fe181f6ddb67857ba48a4578697eb330eeb721ab2e34959ba20f64f15765adb",
+      "duration_seconds": 8.85811
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "b69adc9a2b19b298",
+      "dispatch": 0.07819,
+      "started": 0.51035,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31561,
+        "cached_input_tokens": 25137,
+        "output_tokens": 206
+      },
+      "end": 7.63202,
+      "status": "completed",
+      "number": 35,
+      "task": "Gemini model token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "49672699896cb5f0557db3d4165993085376f4aac57d9617457148f1f7e5fae8",
+      "duration_seconds": 7.12167
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "e5d35704649688af",
+      "dispatch": 0.07892,
+      "started": 1.24271,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31589,
+        "cached_input_tokens": 25151,
+        "output_tokens": 206
+      },
+      "end": 9.86282,
+      "status": "completed",
+      "number": 36,
+      "task": "Gemini sum models",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "86843d9cf401ef5a7c7f9abf8fbe8f76826396a9a16f415e080a6c17545ec49c",
+      "duration_seconds": 8.62011
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "75c4b7c72915be4f",
+      "dispatch": 0.07985,
+      "started": 0.62269,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31562,
+        "cached_input_tokens": 15679,
+        "output_tokens": 179
+      },
+      "end": 10.5987,
+      "status": "completed",
+      "number": 37,
+      "task": "Gemini sum models",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "e6f111bea70e75edad2223727dcfc7dde21665a463b7c534c8fbce9c61771854",
+      "duration_seconds": 9.97601
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.08111,
+      "dispatch": 0.08111,
+      "end": 9.72821,
+      "usage": {
+        "input_tokens": 4663,
+        "cached_input_tokens": 53184,
+        "output_tokens": 486
+      },
+      "session": "e9f98b3bffbe766c",
+      "number": 38,
+      "task": "Gemini sum models",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "a43068f28dec25fb3968c9f4103a88f51f6ff0d26929e4cc5b36fab0f26bf120",
+      "duration_seconds": 9.6471
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "6ac60c5e6bd56e2b",
+      "dispatch": 0.08655,
+      "started": 1.29361,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31561,
+        "cached_input_tokens": 15679,
+        "output_tokens": 178
+      },
+      "end": 10.83997,
+      "status": "completed",
+      "number": 39,
+      "task": "Gemini sum models",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "24bfb43cca20987ddfcec64ee973c268f32b6b54f5dca02710009e0377d5a8a2",
+      "duration_seconds": 9.54636
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "000b18dfd1536f7d",
+      "dispatch": 0.08765,
+      "started": 0.95382,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31553,
+        "cached_input_tokens": 30015,
+        "output_tokens": 170
+      },
+      "end": 8.17451,
+      "status": "completed",
+      "number": 40,
+      "task": "Gemini sum models",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "acd262cdcd815971c196e3aa117be58e7329eaca0fda617aaa41d14ff5a0cdea",
+      "duration_seconds": 7.22069
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "eed0690ebf3b6ee1",
+      "dispatch": 0.08946,
+      "started": 0.70179,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31546,
+        "cached_input_tokens": 25142,
+        "output_tokens": 181
+      },
+      "end": 9.11256,
+      "status": "completed",
+      "number": 41,
+      "task": "Claude result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "b1edec87c6cd0aa1fed0e324e3eb29195fd01fdf175123dfe599e5d70a01a1b8",
+      "duration_seconds": 8.41077
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "9e12b8a0a1810e75",
+      "dispatch": 0.09009,
+      "started": 0.75628,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31532,
+        "cached_input_tokens": 15670,
+        "output_tokens": 167
+      },
+      "end": 8.64926,
+      "status": "completed",
+      "number": 42,
+      "task": "Claude result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "b89e07228bd7b08ada73036be51c730c2a57d63bcf236c683c622ac42c6fd46b",
+      "duration_seconds": 7.89298
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.09025,
+      "dispatch": 0.09025,
+      "end": 10.02437,
+      "usage": {
+        "input_tokens": 4594,
+        "cached_input_tokens": 53184,
+        "output_tokens": 399
+      },
+      "session": "0884356abe6ed53c",
+      "number": 43,
+      "task": "Claude result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "0f05249f0b1a51c928787090e61f59f95db5e3ca82f35b404958a4b853528b7a",
+      "duration_seconds": 9.93412
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "8d96720c2fca9851",
+      "dispatch": 0.10869,
+      "started": 0.67734,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31531,
+        "cached_input_tokens": 15670,
+        "output_tokens": 166
+      },
+      "end": 9.88957,
+      "status": "completed",
+      "number": 44,
+      "task": "Claude result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "6ac0362ebf296a4bc13d2dc6cf2fc3d75ed8175f9b1caf025c4109816ffd3d79",
+      "duration_seconds": 9.21223
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "0e3d094421ae6a2b",
+      "dispatch": 0.11296,
+      "started": 1.41027,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31548,
+        "cached_input_tokens": 25142,
+        "output_tokens": 183
+      },
+      "end": 69.22915,
+      "status": "completed",
+      "number": 45,
+      "task": "Claude result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "528c30af98b210d9e2763047b5000dd8511b70b08957637a1aae889b4235c802",
+      "duration_seconds": 67.81888
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "8ac1d00c8e41b4b1",
+      "dispatch": 0.11519,
+      "started": 0.9092,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31564,
+        "cached_input_tokens": 25153,
+        "output_tokens": 177
+      },
+      "end": 8.7245,
+      "status": "completed",
+      "number": 46,
+      "task": "Claude cumulative result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "9f4077696c969178678be242ac0e9c8bdc731b99f2857fe28f727eef18d21a2e",
+      "duration_seconds": 7.8153
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "c83dcf3b8851f1c1",
+      "dispatch": 0.11686,
+      "started": 1.48792,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31565,
+        "cached_input_tokens": 15681,
+        "output_tokens": 178
+      },
+      "end": 10.8055,
+      "status": "completed",
+      "number": 47,
+      "task": "Claude cumulative result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "a25ca6c17eabc86fdbe67b0af66e9089f37160c8a0af5f54bcbbad799a1ca82b",
+      "duration_seconds": 9.31758
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.11886,
+      "dispatch": 0.11886,
+      "end": 10.49724,
+      "usage": {
+        "input_tokens": 31596,
+        "cached_input_tokens": 26276,
+        "output_tokens": 477
+      },
+      "session": "0dc867a8645e6798",
+      "number": 48,
+      "task": "Claude cumulative result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "0d4f2ea77753f5fd8c38113a66ffe08d52b4e0ef571b02bf64851e49e1717e43",
+      "duration_seconds": 10.37838
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "e1c523589f168a40",
+      "dispatch": 0.1343,
+      "started": 0.90169,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31570,
+        "cached_input_tokens": 15681,
+        "output_tokens": 183
+      },
+      "end": 8.66974,
+      "status": "completed",
+      "number": 49,
+      "task": "Claude cumulative result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "d50a95421addc08e9c0a6e06addbceb5db1d176749b616d08c4298d4d6223f12",
+      "duration_seconds": 7.76805
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "9397e7b056c8f81f",
+      "dispatch": 0.14478,
+      "started": 0.97653,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31577,
+        "cached_input_tokens": 25153,
+        "output_tokens": 190
+      },
+      "end": 9.24702,
+      "status": "completed",
+      "number": 50,
+      "task": "Claude cumulative result",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "cc8917f4d7b06488fb62417ed9bbf7e5ea3e688d571362b98a94b5f0c6fe3150",
+      "duration_seconds": 8.27049
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "cf3afd4a0405712a",
+      "dispatch": 0.1458,
+      "started": 1.17041,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31519,
+        "cached_input_tokens": 25134,
+        "output_tokens": 170
+      },
+      "end": 8.00317,
+      "status": "completed",
+      "number": 51,
+      "task": "Custom prompt token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "ff36b1661c0eee704310f94fcf9a0701c94ddd1b4b9a5cb72fc9b5b2dd1fceb8",
+      "duration_seconds": 6.83276
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "23f5f9715bef41e3",
+      "dispatch": 0.14644,
+      "started": 1.41739,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31512,
+        "cached_input_tokens": 15662,
+        "output_tokens": 163
+      },
+      "end": 10.58309,
+      "status": "completed",
+      "number": 52,
+      "task": "Custom prompt token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "0e07cca977875e871514c7941263e4e57535df7502505a01199055f79181aa64",
+      "duration_seconds": 9.1657
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.14686,
+      "dispatch": 0.14686,
+      "end": 10.30288,
+      "usage": {
+        "input_tokens": 31532,
+        "cached_input_tokens": 26279,
+        "output_tokens": 445
+      },
+      "session": "3262c868aaae2d8d",
+      "number": 53,
+      "task": "Custom prompt token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "1bf8c19b218d6d56390893a0b67d891f43e87957da5473250648d6b69bfc68b8",
+      "duration_seconds": 10.15602
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "fd165c6ca37121d2",
+      "dispatch": 0.14718,
+      "started": 1.37697,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31516,
+        "cached_input_tokens": 19632,
+        "output_tokens": 163
+      },
+      "end": 69.83069,
+      "status": "completed",
+      "number": 54,
+      "task": "Custom prompt token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "730bf7041b1e572a1165c308cdb286c6de994a4f7f6751f513c2fc63af010235",
+      "duration_seconds": 68.45372
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "65343cbee041de6f",
+      "dispatch": 0.14754,
+      "started": 1.30871,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31528,
+        "cached_input_tokens": 25136,
+        "output_tokens": 175
+      },
+      "end": 8.20877,
+      "status": "completed",
+      "number": 55,
+      "task": "Custom prompt token aliases",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "21d2118d9005ca69dc6d8a46c06d0dbd1c48ca6835ea74fce249d19027845ea5",
+      "duration_seconds": 6.90006
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "fd36a9c04c7b5b65",
+      "dispatch": 0.14927,
+      "started": 1.47904,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31521,
+        "cached_input_tokens": 30004,
+        "output_tokens": 160
+      },
+      "end": 68.71578,
+      "status": "completed",
+      "number": 56,
+      "task": "Custom nested usage",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "906e6fc5dee055515301ae0c9519cc359b33f55cd1fa91f89e321d1944933b3c",
+      "duration_seconds": 67.23674
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "047861cd2c42ba11",
+      "dispatch": 0.14971,
+      "started": 1.34533,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31524,
+        "cached_input_tokens": 15668,
+        "output_tokens": 163
+      },
+      "end": 12.32611,
+      "status": "completed",
+      "number": 57,
+      "task": "Custom nested usage",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "f69aaf77d7886b1b8102977894d1ed68d699d24c3d5205298e11597641c68f04",
+      "duration_seconds": 10.98078
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.15014,
+      "dispatch": 0.15014,
+      "end": 10.19275,
+      "usage": {
+        "input_tokens": 31550,
+        "cached_input_tokens": 26277,
+        "output_tokens": 461
+      },
+      "session": "939f2c69920fe3d1",
+      "number": 58,
+      "task": "Custom nested usage",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "a33795e7c40ccb0cd5fc558e8d4251ab3d299a74856435ecb2c9f4109d96c657",
+      "duration_seconds": 10.04261
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "c60a3a102aa9c521",
+      "dispatch": 0.15667,
+      "started": 1.60525,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31526,
+        "cached_input_tokens": 15668,
+        "output_tokens": 165
+      },
+      "end": 70.08359,
+      "status": "completed",
+      "number": 59,
+      "task": "Custom nested usage",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "7b8e89134c526eeecd7f24f5b0df3d7d36f3b18d26c2be43b1280755a025a063",
+      "duration_seconds": 68.47834
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "01a2a7b4ae47dd39",
+      "dispatch": 0.15834,
+      "started": 1.45756,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31536,
+        "cached_input_tokens": 25140,
+        "output_tokens": 175
+      },
+      "end": 70.10824,
+      "status": "completed",
+      "number": 60,
+      "task": "Custom nested usage",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "615bfd5ed99919eca41ef03f36b17c4f6324e7d433e8ba7e6e80290c9f936466",
+      "duration_seconds": 68.65068
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "c2dbc45bf3cbb372",
+      "dispatch": 0.15901,
+      "started": 1.47057,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31513,
+        "cached_input_tokens": 29996,
+        "output_tokens": 168
+      },
+      "end": 9.50658,
+      "status": "completed",
+      "number": 61,
+      "task": "Invalid negative input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "54bec3411b912e48380e2ed2c81e065df24188028996e057c573a998db9de7c3",
+      "duration_seconds": 8.03601
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "42728402bac79b7d",
+      "dispatch": 0.15948,
+      "started": 1.54657,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31501,
+        "cached_input_tokens": 15660,
+        "output_tokens": 156
+      },
+      "end": 70.4262,
+      "status": "completed",
+      "number": 62,
+      "task": "Invalid negative input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "cfb9c1fe4094b813a408c731ce82170a7ff498d21b1f6c8fabbe04db15473322",
+      "duration_seconds": 68.87963
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.15988,
+      "dispatch": 0.15988,
+      "end": 12.17283,
+      "usage": {
+        "input_tokens": 31497,
+        "cached_input_tokens": 26277,
+        "output_tokens": 431
+      },
+      "session": "10e38953eaa5dd64",
+      "number": 63,
+      "task": "Invalid negative input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "8731d71942592261971ff104de8927d8bc94e998ab678bbf0e09ba814a9e73e9",
+      "duration_seconds": 12.01295
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "62cf74daa0cc0424",
+      "dispatch": 0.16144,
+      "started": 1.49167,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31500,
+        "cached_input_tokens": 15660,
+        "output_tokens": 155
+      },
+      "end": 70.15192,
+      "status": "completed",
+      "number": 64,
+      "task": "Invalid negative input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "61bba4ed9764910dc280b0aa7072cf9e80d3662ada7d3fe0d72474064ab01178",
+      "duration_seconds": 68.66025
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "beff7e10b46434ac",
+      "dispatch": 0.16303,
+      "started": 1.8057,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31513,
+        "cached_input_tokens": 25132,
+        "output_tokens": 168
+      },
+      "end": 68.55707,
+      "status": "completed",
+      "number": 65,
+      "task": "Invalid negative input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "5742f2aa0c67a8dfd64af4d1bbd00974a2dccd8649bdb659794a1179f31f5567",
+      "duration_seconds": 66.75137
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "126406bb7cb67a81",
+      "dispatch": 0.1635,
+      "started": 1.59091,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31497,
+        "cached_input_tokens": 29996,
+        "output_tokens": 152
+      },
+      "end": 69.1634,
+      "status": "completed",
+      "number": 66,
+      "task": "Invalid boolean output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "e19bef25899402a8bf40cf7120467a4ffa2aae8c189cabb170ddd29b000438b8",
+      "duration_seconds": 67.57249
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "c207a454b118719d",
+      "dispatch": 0.16367,
+      "started": 1.77242,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31500,
+        "cached_input_tokens": 15660,
+        "output_tokens": 155
+      },
+      "end": 69.64393,
+      "status": "completed",
+      "number": 67,
+      "task": "Invalid boolean output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "0037e1cf6a0a4ddafe741cfae64982f68ca589654cd802dcd32722d11f3ef0bf",
+      "duration_seconds": 67.87151
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.16821,
+      "dispatch": 0.16821,
+      "end": 10.03819,
+      "usage": {
+        "input_tokens": 4599,
+        "cached_input_tokens": 53184,
+        "output_tokens": 439
+      },
+      "session": "c9d079a1228d2ba5",
+      "number": 68,
+      "task": "Invalid boolean output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "9b0d68148e9d0c51bb609622e8b39520212c3cd89527e6df8c3b4394cd8d5e46",
+      "duration_seconds": 9.86998
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "fa5a831ece136023",
+      "dispatch": 0.17278,
+      "started": 1.90372,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31505,
+        "cached_input_tokens": 15660,
+        "output_tokens": 160
+      },
+      "end": 10.30587,
+      "status": "completed",
+      "number": 69,
+      "task": "Invalid boolean output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "cdc7dc02770b5edb59855c6db50dce8c4aa46eb605b45c85e85ce41be4e3f96d",
+      "duration_seconds": 8.40215
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "9f8505a7b58cdda0",
+      "dispatch": 0.17307,
+      "started": 1.90117,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31517,
+        "cached_input_tokens": 29996,
+        "output_tokens": 172
+      },
+      "end": 9.04022,
+      "status": "completed",
+      "number": 70,
+      "task": "Invalid boolean output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "ac5e1fef67cfdc9c2c1ca66f42068f4648ec276c844e29adb17b69a9cfcc4a81",
+      "duration_seconds": 7.13905
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "d33a7b4f45c36966",
+      "dispatch": 0.1733,
+      "started": 1.87195,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31518,
+        "cached_input_tokens": 25134,
+        "output_tokens": 169
+      },
+      "end": 69.54044,
+      "status": "completed",
+      "number": 71,
+      "task": "Invalid fractional output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "6c11fff4217414b3b8d1bf0f3dccc7b10fa68cc86a4a8afafe58657f2f05436e",
+      "duration_seconds": 67.66849
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "b4ae8401d7e96536",
+      "dispatch": 0.17358,
+      "started": 1.87932,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31518,
+        "cached_input_tokens": 15662,
+        "output_tokens": 169
+      },
+      "end": 13.16369,
+      "status": "completed",
+      "number": 72,
+      "task": "Invalid fractional output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "30ac4ec5b1cebb6031035a3906a50fd762afe68a57e5e7ee0f601de1452c8002",
+      "duration_seconds": 11.28437
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.17385,
+      "dispatch": 0.17385,
+      "end": 11.77113,
+      "usage": {
+        "input_tokens": 4619,
+        "cached_input_tokens": 53184,
+        "output_tokens": 443
+      },
+      "session": "42c33e945ae40624",
+      "number": 73,
+      "task": "Invalid fractional output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "48f27a016e70731126f6dbfea60e9574ffaeca2f9602e4670eaa95afc086177d",
+      "duration_seconds": 11.59728
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "edcc3d8e2f39094a",
+      "dispatch": 0.18644,
+      "started": 1.88404,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31489,
+        "cached_input_tokens": 19630,
+        "output_tokens": 140
+      },
+      "end": 11.36378,
+      "status": "completed",
+      "number": 74,
+      "task": "Invalid fractional output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "245f9dff37c6287b6b5c69f70a1ce8793d07d9ae04c84d76d8ff929e01c8fd91",
+      "duration_seconds": 9.47974
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "727dfc8063d1f6fb",
+      "dispatch": 0.18739,
+      "started": 1.91694,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31500,
+        "cached_input_tokens": 29998,
+        "output_tokens": 151
+      },
+      "end": 69.88634,
+      "status": "completed",
+      "number": 75,
+      "task": "Invalid fractional output",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "fd35d7f637361777c450ce39e9017ec5fa1f09f43b9caf1c00520ae14fbacbec",
+      "duration_seconds": 67.9694
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "5ab3ffff686c8ec9",
+      "dispatch": 0.18829,
+      "started": 1.92714,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31641,
+        "cached_input_tokens": 30031,
+        "output_tokens": 226
+      },
+      "end": 71.01237,
+      "status": "completed",
+      "number": 76,
+      "task": "Reject overlong provider",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "dc8b3ecc4d1c9a6296554ffbd4c6fed978a5bf75018cf8bcbf154139283253db",
+      "duration_seconds": 69.08523
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "023b2d92858cf0b8",
+      "dispatch": 0.19048,
+      "started": 1.88461,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31609,
+        "cached_input_tokens": 15695,
+        "output_tokens": 194
+      },
+      "end": 12.93961,
+      "status": "completed",
+      "number": 77,
+      "task": "Reject overlong provider",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "b433bc71b98ad369e91ff6f178cbb65b158ce2639709d098576f27298c257ee7",
+      "duration_seconds": 11.055
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.19206,
+      "dispatch": 0.19206,
+      "end": 10.61007,
+      "usage": {
+        "input_tokens": 31602,
+        "cached_input_tokens": 26281,
+        "output_tokens": 489
+      },
+      "session": "1f25908dd4e8f601",
+      "number": 78,
+      "task": "Reject overlong provider",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "5223c4ad686dc4f333c236cfa2f10977dc62c25043a51a0b7a116d8c09822617",
+      "duration_seconds": 10.41801
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "67b2ad77b163619c",
+      "dispatch": 0.20281,
+      "started": 2.02848,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31606,
+        "cached_input_tokens": 15695,
+        "output_tokens": 191
+      },
+      "end": 71.86837,
+      "status": "completed",
+      "number": 79,
+      "task": "Reject overlong provider",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "9aeff18cad37d573a369e06197e0bd3c4cf504b5a4df7d206fb6c2c6ab222ca0",
+      "duration_seconds": 69.83989
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "07f0b0a632df3332",
+      "dispatch": 0.20325,
+      "started": 1.9117,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31600,
+        "cached_input_tokens": 25167,
+        "output_tokens": 185
+      },
+      "end": 9.43106,
+      "status": "completed",
+      "number": 80,
+      "task": "Reject overlong provider",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "81734a6bdddf38a980436c7ed081f0521a33ca15c3d567a95929ddbec9228b69",
+      "duration_seconds": 7.51936
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "514345d9b226291f",
+      "dispatch": 0.20348,
+      "started": 1.92642,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31568,
+        "cached_input_tokens": 25152,
+        "output_tokens": 183
+      },
+      "end": 69.15981,
+      "status": "completed",
+      "number": 81,
+      "task": "Ignore malformed turn in a stream",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "d7dca8da7812310164cd07b9c45af795474d268e79ac72b0474d2247c58a6bcf",
+      "duration_seconds": 67.23339
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "d99f3d91bcfcdcf9",
+      "dispatch": 0.20377,
+      "started": 1.92571,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31562,
+        "cached_input_tokens": 15680,
+        "output_tokens": 177
+      },
+      "end": 69.81995,
+      "status": "completed",
+      "number": 82,
+      "task": "Ignore malformed turn in a stream",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "029dc9a7f4de8380f22e39865b4fc09172c57fd9251268dad0d846057832f9b7",
+      "duration_seconds": 67.89424
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.20419,
+      "dispatch": 0.20419,
+      "end": 10.13456,
+      "usage": {
+        "input_tokens": 31624,
+        "cached_input_tokens": 26281,
+        "output_tokens": 506
+      },
+      "session": "8dc5884855862caa",
+      "number": 83,
+      "task": "Ignore malformed turn in a stream",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "20af30ff0d24a930adec5aac88590fdc1e757063ead2e40e04b6f0c62589ee95",
+      "duration_seconds": 9.93037
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "d4fa8b68e11f8e84",
+      "dispatch": 0.20763,
+      "started": 1.95551,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31563,
+        "cached_input_tokens": 15680,
+        "output_tokens": 178
+      },
+      "end": 71.00606,
+      "status": "completed",
+      "number": 84,
+      "task": "Ignore malformed turn in a stream",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "bf2727d864ffbef848c2898724bf8378bddda46d7c5b00c7a7084ba0d62a205e",
+      "duration_seconds": 69.05055
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "d861489a3e75f175",
+      "dispatch": 0.20836,
+      "started": 1.98219,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31576,
+        "cached_input_tokens": 30016,
+        "output_tokens": 191
+      },
+      "end": 69.3013,
+      "status": "completed",
+      "number": 85,
+      "task": "Ignore malformed turn in a stream",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "689446bbdcf53cf8981a42fd7f169616e98054a8a9a983b99df39b00f26cad9f",
+      "duration_seconds": 67.31911
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "b7069b25cdf25913",
+      "dispatch": 0.20853,
+      "started": 2.02927,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31569,
+        "cached_input_tokens": 30014,
+        "output_tokens": 188
+      },
+      "end": 69.70561,
+      "status": "completed",
+      "number": 86,
+      "task": "Ignore unrelated event",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "4aa79e614f2dfc2036d1f82006a3d1c2e476471b08c104c512853e1abf41eefa",
+      "duration_seconds": 67.67634
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "47fdcf708e86b908",
+      "dispatch": 0.2093,
+      "started": 1.98948,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31556,
+        "cached_input_tokens": 19646,
+        "output_tokens": 175
+      },
+      "end": 72.4099,
+      "status": "completed",
+      "number": 87,
+      "task": "Ignore unrelated event",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "eb30a8d4225daddc25d001707ab84af2208ba740b74799243604e94deb0c174e",
+      "duration_seconds": 70.42042
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.21036,
+      "dispatch": 0.21036,
+      "end": 15.15014,
+      "usage": {
+        "input_tokens": 31633,
+        "cached_input_tokens": 26278,
+        "output_tokens": 520
+      },
+      "session": "32b4d75388e27b26",
+      "number": 88,
+      "task": "Ignore unrelated event",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "ed0d300bd0242c4ec4ffbfa621a62d18d42e4e45b42ffc0b2a60953f73c5e90f",
+      "duration_seconds": 14.93978
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "60b4da4a4ec99fbd",
+      "dispatch": 0.21881,
+      "started": 2.03387,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31557,
+        "cached_input_tokens": 15678,
+        "output_tokens": 176
+      },
+      "end": 69.9674,
+      "status": "completed",
+      "number": 89,
+      "task": "Ignore unrelated event",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "e747f979d0cc229e860dec5458ca411ba970e77905f08aeaf028510d0af485fd",
+      "duration_seconds": 67.93353
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "dfcae128feca8aff",
+      "dispatch": 0.22084,
+      "started": 2.03887,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31551,
+        "cached_input_tokens": 30014,
+        "output_tokens": 170
+      },
+      "end": 68.47833,
+      "status": "completed",
+      "number": 90,
+      "task": "Ignore unrelated event",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "0165a1da7db99fdff52c1675bd06241e88f52b069b98518f841782c7fc14d07b",
+      "duration_seconds": 66.43946
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "64b0fcaa5eda06a8",
+      "dispatch": 0.22202,
+      "started": 2.03547,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31509,
+        "cached_input_tokens": 29995,
+        "output_tokens": 166
+      },
+      "end": 68.86663,
+      "status": "completed",
+      "number": 91,
+      "task": "Numeric zero input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "c6d40073007a4e9ff2b35a69a283f3b09575151f7b76de1a94b7034a7da685ca",
+      "duration_seconds": 66.83116
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "0703db78a622654d",
+      "dispatch": 0.2221,
+      "started": 2.08279,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31498,
+        "cached_input_tokens": 19627,
+        "output_tokens": 155
+      },
+      "end": 70.51748,
+      "status": "completed",
+      "number": 92,
+      "task": "Numeric zero input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "7dd8720aca660afaf29209e27dfa30c83e818afb6c66b352d6acb8d48baed386",
+      "duration_seconds": 68.43469
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.2233,
+      "dispatch": 0.2233,
+      "end": 10.18498,
+      "usage": {
+        "input_tokens": 31496,
+        "cached_input_tokens": 26283,
+        "output_tokens": 430
+      },
+      "session": "b298dbcaa0f53328",
+      "number": 93,
+      "task": "Numeric zero input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "2f952ce04d0eda65bb70d112d99fc5874cbf2c798495d3b40e5c434cdfb1775f",
+      "duration_seconds": 9.96168
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "3d85a3600ca940a6",
+      "dispatch": 0.2285,
+      "started": 2.04305,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31496,
+        "cached_input_tokens": 15659,
+        "output_tokens": 153
+      },
+      "end": 72.66826,
+      "status": "completed",
+      "number": 94,
+      "task": "Numeric zero input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "f6bbdd097425b281b3e9792bd75861497baec34cb0504209554a8f315d37eae5",
+      "duration_seconds": 70.62521
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "33afe526b80611ad",
+      "dispatch": 0.22875,
+      "started": 2.11087,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31510,
+        "cached_input_tokens": 25131,
+        "output_tokens": 167
+      },
+      "end": 68.76555,
+      "status": "completed",
+      "number": 95,
+      "task": "Numeric zero input",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "860c2b799410167d9a50fe0bdf154dd5989c1190bc907172ea4f412e7db71a92",
+      "duration_seconds": 66.65468
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "7596f79f3b5bc2b7",
+      "dispatch": 0.23388,
+      "started": 2.10762,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31523,
+        "cached_input_tokens": 25140,
+        "output_tokens": 162
+      },
+      "end": 68.7267,
+      "status": "completed",
+      "number": 96,
+      "task": "Ignore counts exceeding SQLite range",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "bb2f9b7223a661b1824bec8a8a63db7f79c4a74fea90be21485ab2a6f7f8d62d",
+      "duration_seconds": 66.61908
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "1580556d3b462feb",
+      "dispatch": 0.23741,
+      "started": 2.07547,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31525,
+        "cached_input_tokens": 15668,
+        "output_tokens": 164
+      },
+      "end": 70.33306,
+      "status": "completed",
+      "number": 97,
+      "task": "Ignore counts exceeding SQLite range",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "c602aea676be2dc15da5276b8cd465c75dc19fdc6667d7514b60f7154e15bbb3",
+      "duration_seconds": 68.25759
+    },
+    {
+      "model": "gemini-helium-low",
+      "status": "completed",
+      "started": 0.23918,
+      "dispatch": 0.23918,
+      "end": 14.98427,
+      "usage": {
+        "input_tokens": 31565,
+        "cached_input_tokens": 26277,
+        "output_tokens": 454
+      },
+      "session": "a0d6623ecc1d0e1f",
+      "number": 98,
+      "task": "Ignore counts exceeding SQLite range",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "21279008a257e51b4b2a3213c94fda054dfb0b8c66444459e42b3843c176c37a",
+      "duration_seconds": 14.74509
+    },
+    {
+      "model": "gpt-6.3-astra-alias",
+      "session": "028efda42e08c244",
+      "dispatch": 0.24621,
+      "started": 2.07689,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31527,
+        "cached_input_tokens": 15668,
+        "output_tokens": 166
+      },
+      "end": 70.66725,
+      "status": "completed",
+      "number": 99,
+      "task": "Ignore counts exceeding SQLite range",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "89a65da66307d0eb0dfdc1b7f38678bce54e78b3e069ad3388e2994694ce3a3d",
+      "duration_seconds": 68.59036
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "session": "7802bf248e015a16",
+      "dispatch": 0.24678,
+      "started": 2.09337,
+      "edits": 1,
+      "usage": {
+        "input_tokens": 31542,
+        "cached_input_tokens": 30004,
+        "output_tokens": 181
+      },
+      "end": 68.77823,
+      "status": "completed",
+      "number": 100,
+      "task": "Ignore counts exceeding SQLite range",
+      "file": true,
+      "ok": true,
+      "patch_sha256": "8545a49f2ed82ff86e4f67927c5ef237cdf5f7ea48bba1d6dc8aaf1e68565039",
+      "duration_seconds": 66.68486
+    }
+  ],
+  "before": {
+    "used": 51376128,
+    "range": [
+      51376128,
+      51376128
+    ],
+    "diskutil": 51376128
+  },
+  "peak_sample": 107638784,
+  "ready_seconds": 4.813,
+  "ready": {
+    "used": 106893312,
+    "range": [
+      106893312,
+      106893312
+    ],
+    "diskutil": 106893312
+  },
+  "setup_seconds": 0.203,
+  "before_turns": {
+    "used": 106893312,
+    "range": [
+      106893312,
+      106893312
+    ],
+    "diskutil": 106893312
+  },
+  "turns_wall_seconds": 72.678,
+  "edited": {
+    "used": 107614208,
+    "range": [
+      107614208,
+      107614208
+    ],
+    "diskutil": 107614208
+  },
+  "export_cleanup_seconds": 44.482,
+  "elapsed_seconds": 123.964,
+  "exit": 1,
+  "cleanup": {
+    "used": 57884672,
+    "range": [
+      57884672,
+      57884672
+    ],
+    "diskutil": 57884672
+  },
+  "leftovers": [
+    "work-49",
+    "work-9",
+    "work-41",
+    "work-7",
+    "work-20",
+    "work-34",
+    "work-56",
+    "work-61",
+    "work-50"
+  ],
+  "patches": 100,
+  "nonempty": 100,
+  "session_overlap_seconds": 4.68348,
+  "patch_bytes": 67038,
+  "patch_sha256": "d1217dbb86c34584b343f9b2330d9b7b0c405592bf8b981a16a74017c56efe79",
+  "recovery": {
+    "affected": [
+      7,
+      9,
+      20,
+      34,
+      41,
+      49,
+      50,
+      56,
+      61
+    ],
+    "elapsed": 8.063,
+    "after": {
+      "used": 52748288,
+      "range": [
+        52748288,
+        52748288
+      ],
+      "diskutil": 52748288
+    },
+    "unchanged": true,
+    "recovered": [
+      7,
+      9,
+      20,
+      34,
+      41,
+      49,
+      50,
+      56,
+      61
+    ],
+    "workspaces_left": 0,
+    "batch_state": "failed"
+  },
+  "validation": {
+    "tests_passed": 100,
+    "test_inputs_matched": 100,
+    "combined_apply_check": true,
+    "mutations_detected": 300,
+    "source_git_clean": true
+  },
+  "replays": [
+    {
+      "batch_state": "failed",
+      "exit": 1,
+      "states": {
+        "completed": 85,
+        "recovery_required": 15
+      },
+      "lock_errors": 15,
+      "started": 97,
+      "leftovers": 12,
+      "matched": 97
+    },
+    {
+      "label": "fixed1",
+      "before": {
+        "used": 59797504,
+        "range": [
+          59797504,
+          59797504
+        ],
+        "diskutil": 59797504
+      },
+      "ready_seconds": 6.983,
+      "edited": {
+        "used": 115732480,
+        "range": [
+          115732480,
+          115732480
+        ],
+        "diskutil": 115732480
+      },
+      "cleanup": {
+        "used": 61079552,
+        "range": [
+          60375040,
+          61079552
+        ],
+        "diskutil": 60375040
+      },
+      "elapsed_export_seconds": 50.757,
+      "batch_exit": 0,
+      "states": {
+        "completed": 100
+      },
+      "failed": [],
+      "leftovers": 0,
+      "lock_errors": 0,
+      "matched": 100
+    },
+    {
+      "label": "fixed2",
+      "before": {
+        "used": 60375040,
+        "range": [
+          60375040,
+          60375040
+        ],
+        "diskutil": 60375040
+      },
+      "ready_seconds": 7.012,
+      "edited": {
+        "used": 116387840,
+        "range": [
+          116387840,
+          116387840
+        ],
+        "diskutil": 116387840
+      },
+      "cleanup": {
+        "used": 61669376,
+        "range": [
+          61669376,
+          61669376
+        ],
+        "diskutil": 61669376
+      },
+      "elapsed_export_seconds": 68.87,
+      "batch_exit": 0,
+      "states": {
+        "completed": 100
+      },
+      "failed": [],
+      "leftovers": 0,
+      "lock_errors": 0,
+      "matched": 100
+    }
+  ],
+  "controls": {
+    "uv": {
+      "method": "uv",
+      "tasks": 100,
+      "installer_workers": 6,
+      "before": {
+        "used": 52002816,
+        "range": [
+          52002816,
+          52002816
+        ],
+        "diskutil": 52002816
+      },
+      "checkout_seconds": 2.432,
+      "checkout": {
+        "used": 108363776,
+        "range": [
+          108363776,
+          108363776
+        ],
+        "diskutil": 108363776
+      },
+      "install_seconds": 6.963,
+      "ready": {
+        "used": 214630400,
+        "range": [
+          214630400,
+          214634496
+        ],
+        "diskutil": 214630400
+      },
+      "replay_seconds": 0.217,
+      "edited": {
+        "used": 215703552,
+        "range": [
+          215703552,
+          215703552
+        ],
+        "diskutil": 215703552
+      },
+      "patches_matched": 100,
+      "venv_sample": {
+        "logical_bytes": 26604030,
+        "allocated_bytes": 29327360,
+        "private_bytes": 507904,
+        "file_count": 1157
+      },
+      "teardown_seconds": 8.687,
+      "cleanup": {
+        "used": 53018624,
+        "range": [
+          53018624,
+          53018624
+        ],
+        "diskutil": 53018624
+      },
+      "added_bytes": 163700736,
+      "ready_bytes": 162627584,
+      "saved_bytes": 107462656,
+      "savings_pct": 65.64579892908972
+    },
+    "pip": {
+      "method": "pip",
+      "tasks": 100,
+      "installer_workers": 6,
+      "before": {
+        "used": 53018624,
+        "range": [
+          53018624,
+          53018624
+        ],
+        "diskutil": 53018624
+      },
+      "checkout_seconds": 2.506,
+      "checkout": {
+        "used": 108875776,
+        "range": [
+          108875776,
+          108875776
+        ],
+        "diskutil": 108875776
+      },
+      "install_seconds": 27.378,
+      "ready": {
+        "used": 3099164672,
+        "range": [
+          3099164672,
+          3099164672
+        ],
+        "diskutil": 3099164672
+      },
+      "replay_seconds": 1.402,
+      "edited": {
+        "used": 3100401664,
+        "range": [
+          3100401664,
+          3100426240
+        ],
+        "diskutil": 3100426240
+      },
+      "patches_matched": 100,
+      "venv_sample": {
+        "logical_bytes": 26601903,
+        "allocated_bytes": 29216768,
+        "private_bytes": 29216768,
+        "file_count": 1128
+      },
+      "teardown_seconds": 17.874,
+      "cleanup": {
+        "used": 52527104,
+        "range": [
+          52527104,
+          52527104
+        ],
+        "diskutil": 52527104
+      },
+      "added_bytes": 3047383040,
+      "ready_bytes": 3046146048,
+      "saved_bytes": 2991144960,
+      "savings_pct": 98.15454508797161
+    }
+  },
+  "added_bytes": 56238080,
+  "ready_bytes": 55517184,
+  "model_stats": {
+    "gpt-6.2-sol": {
+      "sessions": 40,
+      "median_seconds": 8.153,
+      "p95_seconds": 67.9694,
+      "max_seconds": 69.08523,
+      "input_tokens": 1261761,
+      "output_tokens": 7057
+    },
+    "gpt-6.3-astra-alias": {
+      "sessions": 40,
+      "median_seconds": 10.478,
+      "p95_seconds": 69.83989,
+      "max_seconds": 70.62521,
+      "input_tokens": 1261406,
+      "output_tokens": 6702
+    },
+    "gemini-helium-low": {
+      "sessions": 20,
+      "median_seconds": 10.117,
+      "p95_seconds": 14.93978,
+      "max_seconds": 15.01246,
+      "input_tokens": 442759,
+      "output_tokens": 9232
+    },
+    "all": {
+      "sessions": 100,
+      "median_seconds": 9.948,
+      "p95_seconds": 68.87963,
+      "max_seconds": 70.62521,
+      "input_tokens": 2965926,
+      "output_tokens": 22991
+    }
+  },
+  "notes": [
+    "One run per setup. Dedicated 5 GiB APFS sparse volume on Apple silicon, 18 GiB RAM. Five statvfs reads and a diskutil cross-check at each checkpoint. Bytes added are relative to each setup\u2019s own starting point; metadata can fluctuate after deletion.",
+    "100 cow-agent 0.3.2 workspaces, fixed concurrency 100. Each assigned a unique unittest file, with five variants of each of 20 usage parser cases. All used the same base Git commit and prepared .venv with 29 installed packages. Dependencies stayed untouched.",
+    "Python workers signalled workspace paths to an external benchmark controller. It started 80 separate ephemeral threads in one local Codex app-server and 20 Gemini Helium CLI sessions, each in its matching cow-agent directory. All used low effort. Session IDs are hashed. Codex measurements use turn/started and turn/completed. Gemini uses client launch and exit. Overlap includes queue time. No provider inference concurrency is inferred.",
+    "Sessions began after the workspace barrier. Workers held edited files until a second barrier for measurement. Elapsed time includes sampling, the shared barrier, export and teardown. Recovery was invoked later. Model logs, controller, wheel downloads and agent CLI state were outside this volume.",
+    "Controls used 100 linked Git worktrees each. Environments were independently installed offline in six parallel slots with uv clone or pip --no-compile. Warm uv cache present in all setups. Each control replayed the original patches and usage files without rerunning models. The edited checkpoint precedes teardown and external validation.",
+    "Durations are wall time in seconds. p95 uses nearest rank. Token fields are provider-reported, with provider-specific cache accounting. Gemini cache_read_tokens stored as cached_input_tokens. Do not use the summed counts as a billing estimate.",
+    "Each patch matched its journal digest after recovery, applied individually and together. The generated tests passed. Substituting an incorrect provider, input count, and output count in separate parser runs triggered all 300 expected assertion failures.",
+    "The release initially reported a failed batch. Nine tasks required recovery after journal contention. Recovery preserved patch hashes and removed all remaining workspaces. The historical batch status stayed failed.",
+    "Replay stress tests reuse the generated test files and usage records, without model calls. The stock replay hit lock errors before all workers reached the barrier and timed out waiting for startup. Fixed replays used a local build with a per-Journal writer lock. Timings of replays are not agent runtimes."
+  ]
+}
