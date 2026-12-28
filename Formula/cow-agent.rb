@@ -8,11 +8,11 @@ class CowAgent < Formula
   def install
     libexec.install "cow_agent", "cow-agent"
     unless build.head?
-      metadata = libexec/"cow_agent-#{version}.dist-info/METADATA"
+      metadata = libexec/"cow_agent_cli-#{version}.dist-info/METADATA"
       metadata.dirname.mkpath
       metadata.write <<~METADATA
         Metadata-Version: 2.1
-        Name: cow-agent
+        Name: cow-agent-cli
         Version: #{version}
       METADATA
     end

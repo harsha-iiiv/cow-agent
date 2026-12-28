@@ -6,7 +6,7 @@
   <a href="#benchmarks">Benchmarks</a> &nbsp; · &nbsp;
   <a href="#mcp-server">MCP</a> &nbsp; · &nbsp;
   <a href="docs/dashboard.md">Dashboard</a> &nbsp; · &nbsp;
-  <a href="https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.0">Release v0.3.0</a> &nbsp; · &nbsp;
+  <a href="https://pypi.org/project/cow-agent-cli/">PyPI</a> &nbsp; · &nbsp;
   <a href="LICENSE">MIT</a>
 </p>
 
@@ -16,13 +16,10 @@ Run parallel coding agents from one Git commit. Each gets a private workspace wi
 
 ## Install
 
-**[Download the signed v0.3.0 release](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.0)** · [Python wheel](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0-py3-none-any.whl) · [Source archive](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0.tar.gz) · [Verify signatures and provenance](docs/release.md#download-and-verify)
-
-**GitHub Releases** is the only distribution channel for v0.3.0. With GitHub CLI authenticated for this repository and [uv](https://docs.astral.sh/uv/) installed, run these commands in an empty download directory.
+Install [cow-agent-cli from PyPI](https://pypi.org/project/cow-agent-cli/) with [uv](https://docs.astral.sh/uv/). The executable is `cow-agent`.
 
 ```sh
-gh release download v0.3.0 -R harsha-iiiv/cow-agent -p '*.whl'
-uv tool install ./cow_agent-0.3.0-py3-none-any.whl
+uv tool install cow-agent-cli
 cow-agent --version
 ```
 
@@ -35,20 +32,19 @@ cow-agent --version
 <details>
 <summary><strong>Install with pip, from source, or with Homebrew</strong></summary>
 
-In an activated virtual environment, install the downloaded wheel with pip.
+In an activated virtual environment, install with pip.
 
 ```sh
-python -m pip install ./cow_agent-0.3.0-py3-none-any.whl
+python -m pip install cow-agent-cli
 ```
 
 From a checkout of this repository, build and install locally.
 
 ```sh
-uv build
-uv tool install ./dist/cow_agent-0.3.0-py3-none-any.whl
+uv tool install .
 ```
 
-The release also includes a version-specific Homebrew formula, a CycloneDX software bill of materials, provenance, and a signed checksum manifest. [Homebrew instructions](docs/release.md#install)
+The [signed v0.3.0 GitHub release](https://github.com/harsha-iiiv/cow-agent/releases/tag/v0.3.0) includes a [wheel](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0-py3-none-any.whl), [source archive](https://github.com/harsha-iiiv/cow-agent/releases/download/v0.3.0/cow_agent-0.3.0.tar.gz), Homebrew formula, software bill of materials, provenance and signed checksums. [Verification](docs/release.md#download-and-verify) · [Homebrew instructions](docs/release.md#install)
 
 </details>
 
@@ -222,10 +218,10 @@ Preview cleanup with `cow-agent gc --older-than-days 7`. Add `--apply` to export
 
 ## MCP server
 
-Use Python 3.11 or later. Install the `mcp` extra from the downloaded wheel to enable the stdio server.
+Use Python 3.11 or later. Install the `mcp` extra to enable the stdio server.
 
 ```sh
-uv tool install --python 3.12 --force './cow_agent-0.3.0-py3-none-any.whl[mcp]'
+uv tool install --python 3.12 --force 'cow-agent-cli[mcp]'
 cow-agent mcp --help
 ```
 

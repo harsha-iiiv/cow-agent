@@ -16,7 +16,7 @@ if HAS_MCP:
     from mcp import Client, StdioServerParameters
 
 
-@unittest.skipUnless(sys.platform in ("darwin", "linux") and HAS_MCP, "requires macOS/Linux and cow-agent[mcp]")
+@unittest.skipUnless(sys.platform in ("darwin", "linux") and HAS_MCP, "requires macOS/Linux and cow-agent-cli[mcp]")
 class ServerTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

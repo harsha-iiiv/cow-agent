@@ -24,7 +24,10 @@ def digest(path):
 def payload(directory, tag):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
         raise ValueError("Expected a tag in vX.Y.Z format")
-    stem = "cow_agent-" + tag[1:]
+    # Signed bundles through v0.3.0 predate the PyPI distribution name.
+    version = tuple(int(part) for part in tag[1:].split("."))
+    distribution = "cow_agent" if version <= (0, 3, 0) else "cow_agent_cli"
+    stem = f"{distribution}-{tag[1:]}"
     return [directory / name for name in (
         stem + "-py3-none-any.whl", stem + ".tar.gz", "sbom.cdx.json", "cow-agent.rb"
     )]
@@ -43,13 +46,16 @@ def prepare(directory, tag, commit):
     files = payload(directory, tag)
     wheel, _, sbom, formula = files
     check_files(directory, files[:-1])
+    distribution = wheel.name.split("-", 1)[0]
+    name = distribution.replace("_", "-")
     with ZipFile(wheel) as archive:
-        metadata = archive.read(f"cow_agent-{tag[1:]}.dist-info/METADATA").decode()
-        if f"Version: {tag[1:]}" not in metadata.splitlines():
-            raise ValueError("Tag and package versions differ")
+        metadata = archive.read(f"{distribution}-{tag[1:]}.dist-info/METADATA").decode()
+        headers = metadata.split("\n\n", 1)[0].splitlines()
+        if f"Name: {name}" not in headers or f"Version: {tag[1:]}" not in headers:
+            raise ValueError("Wheel metadata does not match the release")
     bom = json.loads(sbom.read_bytes())
     component = bom["metadata"]["component"]
-    if component["name"] != "cow-agent" or component["version"] != tag[1:] or not bom["components"]:
+    if component["name"] != name or component["version"] != tag[1:] or not bom["components"]:
         raise ValueError("SBOM must cover this release and its runtime dependencies")
     template = Path(__file__).resolve().parents[1] / "Formula/cow-agent.rb"
     head = f'  head "{REPO}.git", branch: "main"'
